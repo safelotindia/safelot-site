@@ -1,0 +1,16 @@
+# SafeLot: how many lots fit your money
+
+Type the money in your trading account. SafeLot shows, in rupees and points:
+
+- how many lots you can trade so one bad trade stays small
+- how many bad trades in a row your money survives
+- your daily stop, the charges on every trade, and what it takes to win back a loss
+- your growth ladder: when to add the next lot, and when to step back down
+
+Works in English, हिंदी and ગુજરાતી. One page, free, no sign-up. Nothing you type leaves your phone.
+
+Guides for new traders: `en/`, `hi/`, `gu/` folders.
+
+**Not advice.** SafeLot never recommends any stock, option or trade. Derivatives trading carries high risk.
+
+Licence: PolyForm Noncommercial 1.0.0 (free for personal use; commercial use needs a licence). See LICENSE.
