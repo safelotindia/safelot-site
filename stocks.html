@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeLot Stocks: How many shares fit your money</title>
+<meta name="description" content="Type your trading money and the share price. See how many shares are safe, where to exit, and how many bad trades you survive. Free. English, Hindi, Gujarati.">
+<style>
+  :root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#1d2321,#e9eeea);--mute:light-dark(#5f6b66,#9fb0a8);--line:light-dark(#dfe4e0,#2c3530);--g:#1f7a4d;--a:#a86a00;--r:#b3261e}
+  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:640px;margin:0 auto;padding:16px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+  .brand{font-weight:800;font-size:1.35rem}
+  .lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.9rem;min-height:40px}
+  .proud{background:transparent;color:var(--g);border:2px solid var(--g);margin-top:10px}
+  .share[hidden]{display:none}
+  .tabs{display:flex;gap:8px;margin:0 0 12px}.tabs a{flex:1;text-align:center;padding:12px 8px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;background:var(--card)}.tabs a.on{border-color:var(--g);background:var(--g);color:#fff}
+  #afford{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.35)}
+  body.empty .res, body.empty #proud{display:none!important}
+  .lang button.on{background:var(--ink);color:var(--bg)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  label.q{display:block;font-size:1.1rem;font-weight:700;margin-bottom:8px}
+  .money{display:flex;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:0 12px;background:var(--card)}
+  .money span{font-size:1.6rem;font-weight:700}
+  .money input{border:0;outline:0;background:transparent;color:var(--ink);font-size:1.8rem;font-weight:700;width:100%;padding:10px 8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px;font-size:.95rem}
+  .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .hero{border-radius:14px;padding:18px;color:#fff;margin-bottom:14px;background:var(--g)}
+  .hero.r{background:var(--r)}.hero.a{background:var(--a)}
+  .hero .l{font-size:1rem;opacity:.95}
+  .hero .v{font-size:clamp(2.4rem,9vw,3.4rem);font-weight:800;line-height:1.05;margin:4px 0}
+  .hero p{margin:6px 0 0}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:.8rem;color:var(--mute);font-weight:600;white-space:normal}
+  td .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+  .gC{color:var(--g)}.aC{color:var(--a)}.rC{color:var(--r)}
+  h3{margin:0 0 6px;font-size:1.05rem}
+  .pt td:first-child{white-space:normal;padding-right:12px}
+  tr.here td{font-weight:800;background:light-dark(#eef6f1,#1e2c25)}
+  .mute{color:var(--mute);font-size:.85rem}
+  .big2{font-size:1.5rem;font-weight:800}
+  details{margin-top:4px}
+  summary{cursor:pointer;color:var(--mute);font-size:.9rem;padding:6px 0}
+  details input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:var(--card);color:var(--ink);margin:4px 0 10px}
+  .share{display:inline-block;background:var(--g);color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:700}
+  footer{font-size:.78rem;color:var(--mute);margin:16px 0 30px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">SafeLot</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" class="on">English</button>
+      <button data-lang="hi">हिंदी</button>
+      <button data-lang="gu">ગુજરાતી</button>
+    </div>
+  </header>
+  <nav class="tabs"><a id="tabIdx" href="./" data-t="tabIdx">Index options</a><a class="on" href="#" data-t="tabStk">Shares / Stocks</a></nav>
+
+  <div class="card">
+    <label class="q" for="capital" data-t="q">How much money is in your trading account?</label>
+    <div class="money"><span>₹</span><input id="capital" type="number" inputmode="numeric" min="0" step="1000" value="50000" aria-label="Trading account money"></div>
+    <label class="q" for="price" data-t="qPrice" style="margin-top:14px">Price of one share</label>
+    <div class="money"><span>₹</span><input id="price" type="number" inputmode="decimal" min="0" step="1" value="500" aria-label="Share price"></div>
+    <div class="chips" id="modes">
+      <button data-mode="cash" class="on" data-t="mCash">Shares (intraday / delivery)</button>
+      <button data-mode="fno" data-t="mFno">Stock F&amp;O</button>
+    </div>
+    <div id="lotBox" hidden>
+      <label class="mute" for="lot" data-t="lotL" style="display:block;margin-top:12px">Lot size of this stock (see your broker app)</label>
+      <div class="money" style="border-width:1px"><input id="lot" type="number" inputmode="numeric" min="1" step="1" value="" placeholder="e.g. 500" style="font-size:1.3rem"></div>
+    </div>
+  </div>
+
+  <div class="hero res" id="hero">
+    <div class="l" id="heroL"></div>
+    <div class="v" id="safe"></div>
+    <p id="exitP" style="font-weight:700"></p>
+    <p id="safeP"></p>
+    <p id="afford" hidden></p>
+  </div>
+
+  <div class="card res" id="blowCard">
+    <h3 data-t="tTitle">When does each size blow up?</h3>
+    <table>
+      <thead><tr><th data-t="cSize">How much you buy</th><th data-t="cOne">One bad trade takes</th><th data-t="cBlow">Bad trades until money is gone</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="mute" data-t="tNote">Green survives. Red blows up fast. Bad trades in a row happen to every trader.</p>
+  </div>
+
+  <div class="card res">
+    <h3 data-t="pTitle">Numbers that matter</h3>
+    <table class="pt"><tbody>
+      <tr><td data-t="pDay">Stop for the day after losing</td><td><b id="dayRs"></b><div class="mute" id="dayN"></div></td></tr>
+      <tr><td data-t="pChg">Charges on every trade (buy + sell)</td><td><b id="chg"></b></td></tr>
+      <tr><td data-t="pRule">Never buy more than</td><td><b id="maxBuy"></b></td></tr>
+    </tbody></table>
+    <p class="mute" data-t="dNote">Leverage (MIS) lets you buy more than your money. It also makes each loss bigger. That is how most small accounts blow up.</p>
+  </div>
+
+  <div class="card">
+    <p data-t="shareText">Know a trader who should check this? Share the calculator, not your numbers.</p>
+    <a id="share" class="share" target="_blank" rel="noopener" data-t="shareBtn">Share on WhatsApp</a>
+    <details>
+      <summary data-t="how">How is this calculated? (change if you want)</summary>
+      <p class="mute" id="howText"></p>
+      <label class="mute" for="stop" data-t="stopL">Exit if price moves against you by (₹ per share)</label>
+      <input id="stop" type="number" inputmode="decimal" min="0.05" step="0.05" value="5">
+    </details>
+  </div>
+
+  <footer>
+    <p data-t="disc">Educational calculator only. It does not recommend any stock, option or trade, and uses only the numbers you enter. Nothing you type leaves your phone or computer. Trading carries risk.</p>
+    <p><a href="" id="guides" data-t="guidesL">Guides: plain answers for new traders</a></p>
+    <p>SafeLot · <span data-t="made">Made by a trader, for traders.</span> · Open source</p>
+  </footer>
+</div>
+
+<script>
+{
+const T = {
+ en:{q:"How much money is in your trading account?",qPrice:"Price of one share",mCash:"Shares (intraday / delivery)",mFno:"Stock F&O",lotL:"Lot size of this stock (see your broker app)",
+  tabIdx:"Index options",tabStk:"Shares / Stocks",
+  heroCash:"You can buy",heroFno:"You can trade",sh1:"share",shN:"shares",lot1:"lot",lotN:"lots",
+  exitP:"Exit if the price reaches ₹{x} (₹{s} per share against you).",
+  safeP:"One bad trade = {loss}. You survive about {k} bad trades in a row.",
+  tooDear:"This share costs more than your money",tooDearP:"With {c} you cannot buy even 1 share at ₹{p}. Pick a lower-priced share, or wait until your money grows.",
+  needLot:"Type the lot size",needLotP:"Every stock has its own lot size. Find it in your broker app next to the contract name.",
+  afford:"Options: buy only those priced up to ₹{p}. Futures need about {m} margin per lot{warn}.",noFut:" — more than your money, so futures are not for this account yet",
+  tTitle:"When does each size blow up?",cSize:"How much you buy",cOne:"One bad trade takes",cBlow:"Bad trades until money is gone",
+  rSafe:"Safe size",rAll:"All your money",rLev:"5× leverage (MIS)",rLots:"lots",
+  tNote:"Green survives. Red blows up fast. Bad trades in a row happen to every trader.",
+  pTitle:"Numbers that matter",pDay:"Stop for the day after losing",dayN:"= 2 bad trades",pChg:"Charges on every trade (buy + sell)",pRule:"Never buy more than",
+  dNote:"Leverage (MIS) lets you buy more than your money. It also makes each loss bigger. That is how most small accounts blow up.",
+  shareText:"Know a trader who should check this? Share the calculator, not your numbers.",shareBtn:"Share on WhatsApp",
+  shareMsg:"How many shares should you buy so one bad trade stays small? Free check:",
+  how:"How is this calculated? (change if you want)",stopL:"Exit if price moves against you by (₹ per share)",
+  howText:"Safe size keeps one bad trade near 1 in 100 of your money, and never buys more than your money pays for. Charges are counted at about ₹1 per ₹1,000 traded (brokerage, STT, exchange fees, GST, stamp duty). Exit level is set at about 1 in 100 of the share price; change it below.",
+  disc:"Educational calculator only. It does not recommend any stock, option or trade, and uses only the numbers you enter. Nothing you type leaves your phone or computer. Trading carries risk.",
+  guidesL:"Guides: plain answers for new traders",made:"Made by a trader, for traders."},
+ hi:{q:"आपके ट्रेडिंग खाते में कितना पैसा है?",qPrice:"एक शेयर का भाव",mCash:"शेयर (इंट्राडे / डिलीवरी)",mFno:"स्टॉक F&O",lotL:"इस स्टॉक का लॉट साइज़ (ब्रोकर ऐप में देखें)",
+  tabIdx:"इंडेक्स ऑप्शन",tabStk:"शेयर / स्टॉक",
+  heroCash:"आप खरीद सकते हैं",heroFno:"आप ट्रेड कर सकते हैं",sh1:"शेयर",shN:"शेयर",lot1:"लॉट",lotN:"लॉट",
+  exitP:"भाव ₹{x} पर पहुंचे तो निकल जाएं (हर शेयर पर ₹{s} उल्टा)।",
+  safeP:"एक गलत ट्रेड = {loss}। आप लगातार लगभग {k} गलत ट्रेड झेल सकते हैं।",
+  tooDear:"यह शेयर आपके पैसे से महंगा है",tooDearP:"{c} से ₹{p} वाला 1 शेयर भी नहीं खरीद सकते। कम भाव वाला शेयर चुनें, या पैसा बढ़ने तक रुकें।",
+  needLot:"लॉट साइज़ लिखें",needLotP:"हर स्टॉक का लॉट साइज़ अलग होता है। ब्रोकर ऐप में कॉन्ट्रैक्ट के नाम के पास देखें।",
+  afford:"ऑप्शन: सिर्फ़ ₹{p} तक के भाव वाले ही खरीदें। फ्यूचर्स में प्रति लॉट लगभग {m} मार्जिन लगता है{warn}।",noFut:" — यह आपके पैसे से ज़्यादा है, इसलिए अभी फ्यूचर्स इस खाते के लिए नहीं",
+  tTitle:"कौन सा साइज़ कब डूबता है?",cSize:"आप कितना खरीदते हैं",cOne:"एक गलत ट्रेड का नुकसान",cBlow:"पैसा खत्म होने तक गलत ट्रेड",
+  rSafe:"सुरक्षित साइज़",rAll:"पूरा पैसा",rLev:"5× लीवरेज (MIS)",rLots:"लॉट",
+  tNote:"हरा टिकता है। लाल जल्दी डूबता है। लगातार गलत ट्रेड हर ट्रेडर के साथ होते हैं।",
+  pTitle:"ज़रूरी नंबर",pDay:"इतना नुकसान होने पर दिन के लिए रुकें",dayN:"= 2 गलत ट्रेड",pChg:"हर ट्रेड पर चार्ज (खरीद + बिक्री)",pRule:"इससे ज़्यादा कभी न खरीदें",
+  dNote:"लीवरेज (MIS) से आप अपने पैसे से ज़्यादा खरीद सकते हैं। पर इससे हर नुकसान भी बड़ा होता है। ज़्यादातर छोटे खाते ऐसे ही डूबते हैं।",
+  shareText:"किसी ट्रेडर को यह देखना चाहिए? कैलकुलेटर शेयर करें, अपने नंबर नहीं।",shareBtn:"WhatsApp पर शेयर करें",
+  shareMsg:"कितने शेयर खरीदें कि एक गलत ट्रेड छोटा रहे? मुफ़्त में देखें:",
+  how:"यह कैसे गिना गया? (चाहें तो बदलें)",stopL:"भाव कितना उल्टा जाए तो निकलें (₹ प्रति शेयर)",
+  howText:"सुरक्षित साइज़ में एक गलत ट्रेड आपके पैसे का लगभग 100 में 1 हिस्सा रहता है, और कभी भी आपके पैसे से ज़्यादा नहीं खरीदा जाता। चार्ज लगभग ₹1 प्रति ₹1,000 ट्रेड गिने गए हैं (ब्रोकरेज, STT, एक्सचेंज फीस, GST, स्टांप ड्यूटी)। निकलने का लेवल शेयर के भाव का लगभग 100 में 1 रखा है; नीचे बदल सकते हैं।",
+  disc:"केवल शिक्षा के लिए कैलकुलेटर। यह किसी शेयर, ऑप्शन या ट्रेड की सलाह नहीं देता और सिर्फ़ आपके लिखे नंबर इस्तेमाल करता है। आपका लिखा कुछ भी आपके फ़ोन या कंप्यूटर से बाहर नहीं जाता। ट्रेडिंग में जोखिम है।",
+  guidesL:"गाइड: नए ट्रेडरों के लिए सीधे जवाब",made:"एक ट्रेडर ने, ट्रेडरों के लिए बनाया।"},
+ gu:{q:"તમારા ટ્રેડિંગ ખાતામાં કેટલા પૈસા છે?",qPrice:"એક શેરનો ભાવ",mCash:"શેર (ઇન્ટ્રાડે / ડિલિવરી)",mFno:"સ્ટોક F&O",lotL:"આ સ્ટોકની લોટ સાઇઝ (બ્રોકર એપમાં જુઓ)",
+  tabIdx:"ઇન્ડેક્સ ઓપ્શન",tabStk:"શેર / સ્ટોક",
+  heroCash:"તમે ખરીદી શકો",heroFno:"તમે ટ્રેડ કરી શકો",sh1:"શેર",shN:"શેર",lot1:"લોટ",lotN:"લોટ",
+  exitP:"ભાવ ₹{x} પર પહોંચે તો નીકળી જાઓ (દરેક શેર પર ₹{s} ઊલટું).",
+  safeP:"એક ખોટો ટ્રેડ = {loss}. તમે સતત લગભગ {k} ખોટા ટ્રેડ સહન કરી શકો.",
+  tooDear:"આ શેર તમારા પૈસા કરતાં મોંઘો છે",tooDearP:"{c}થી ₹{p}વાળો 1 શેર પણ ખરીદી શકાતો નથી. ઓછા ભાવવાળો શેર પસંદ કરો, અથવા પૈસા વધે ત્યાં સુધી રાહ જુઓ.",
+  needLot:"લોટ સાઇઝ લખો",needLotP:"દરેક સ્ટોકની લોટ સાઇઝ અલગ હોય છે. બ્રોકર એપમાં કોન્ટ્રાક્ટના નામ પાસે જુઓ.",
+  afford:"ઓપ્શન: ફક્ત ₹{p} સુધીના ભાવવાળા જ ખરીદો. ફ્યુચર્સમાં પ્રતિ લોટ લગભગ {m} માર્જિન લાગે છે{warn}.",noFut:" — આ તમારા પૈસા કરતાં વધુ છે, એટલે હમણાં ફ્યુચર્સ આ ખાતા માટે નથી",
+  tTitle:"કઈ સાઇઝ ક્યારે ડૂબે છે?",cSize:"તમે કેટલું ખરીદો છો",cOne:"એક ખોટા ટ્રેડનું નુકસાન",cBlow:"પૈસા પૂરા થાય ત્યાં સુધી ખોટા ટ્રેડ",
+  rSafe:"સુરક્ષિત સાઇઝ",rAll:"બધા પૈસા",rLev:"5× લીવરેજ (MIS)",rLots:"લોટ",
+  tNote:"લીલું ટકે છે. લાલ ઝડપથી ડૂબે છે. સતત ખોટા ટ્રેડ દરેક ટ્રેડર સાથે થાય છે.",
+  pTitle:"મહત્વના નંબર",pDay:"આટલું નુકસાન થાય તો દિવસ માટે રોકાઓ",dayN:"= 2 ખોટા ટ્રેડ",pChg:"દરેક ટ્રેડ પર ચાર્જ (ખરીદ + વેચાણ)",pRule:"આનાથી વધુ ક્યારેય ન ખરીદો",
+  dNote:"લીવરેજ (MIS)થી તમે તમારા પૈસા કરતાં વધુ ખરીદી શકો. પણ તેનાથી દરેક નુકસાન પણ મોટું થાય છે. મોટાભાગનાં નાનાં ખાતાં આ રીતે જ ડૂબે છે.",
+  shareText:"કોઈ ટ્રેડરે આ જોવું જોઈએ? કેલ્ક્યુલેટર શેર કરો, તમારા નંબર નહીં.",shareBtn:"WhatsApp પર શેર કરો",
+  shareMsg:"કેટલા શેર ખરીદવા કે એક ખોટો ટ્રેડ નાનો રહે? મફતમાં જુઓ:",
+  how:"આ કેવી રીતે ગણ્યું? (ઇચ્છો તો બદલો)",stopL:"ભાવ કેટલો ઊલટો જાય તો નીકળવું (₹ પ્રતિ શેર)",
+  howText:"સુરક્ષિત સાઇઝમાં એક ખોટો ટ્રેડ તમારા પૈસાનો લગભગ 100માંથી 1 ભાગ રહે છે, અને ક્યારેય તમારા પૈસા કરતાં વધુ ખરીદાતું નથી. ચાર્જ લગભગ ₹1 પ્રતિ ₹1,000 ટ્રેડ ગણ્યા છે (બ્રોકરેજ, STT, એક્સચેન્જ ફી, GST, સ્ટેમ્પ ડ્યુટી). નીકળવાનું લેવલ શેરના ભાવનો લગભગ 100માંથી 1 રાખ્યો છે; નીચે બદલી શકો.",
+  disc:"ફક્ત શિક્ષણ માટેનું કેલ્ક્યુલેટર. તે કોઈ શેર, ઓપ્શન કે ટ્રેડની સલાહ આપતું નથી અને ફક્ત તમે લખેલા નંબર વાપરે છે. તમે લખેલું કંઈ પણ તમારા ફોન કે કમ્પ્યુટરની બહાર જતું નથી. ટ્રેડિંગમાં જોખમ છે.",
+  guidesL:"ગાઇડ: નવા ટ્રેડરો માટે સીધા જવાબ",made:"એક ટ્રેડરે, ટ્રેડરો માટે બનાવ્યું."}
+};
+const CHG_RATE = 0.001;   // all-in charges ≈ ₹1 per ₹1,000 traded (buy + sell), shares
+const FNO_CHG = 65;       // per lot, buy + sell, F&O (approx.)
+const LEV = 5;            // typical intraday MIS leverage
+let lang = 'en', mode = 'cash', stopTouched = false;
+try { const q = new URLSearchParams(location.search).get('lang'), nl = (navigator.language || '').slice(0, 2);
+  if (['en','hi','gu'].includes(q)) lang = q; else if (['hi','gu'].includes(nl)) lang = nl; } catch (e) {}
+const $ = id => document.getElementById(id);
+const v = id => { const x = parseFloat($(id).value); return isFinite(x) ? x : 0; };
+const inr = x => '₹' + Math.round(Math.max(0, x)).toLocaleString('en-IN');
+const num = x => (Math.round(x * 100) / 100).toLocaleString('en-IN');
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+const defStop = p => Math.max(0.05, Math.round(p * 0.01 * 20) / 20);
+
+function row(label, loss, cap){
+  const n = loss > 0 ? Math.floor(cap / loss) : 0;
+  const c = n >= 50 ? 'g' : n >= 20 ? 'a' : 'r';
+  const col = c === 'g' ? 'var(--g)' : c === 'a' ? 'var(--a)' : 'var(--r)';
+  return `<tr><td style="white-space:normal"><span class="dot" style="background:${col}"></span>${label}</td><td>${inr(loss)}</td><td class="${c}C"><b>${n}</b></td></tr>`;
+}
+
+function calc(){
+  const t = T[lang];
+  const cap = Math.max(0, v('capital')), price = Math.max(0, v('price'));
+  if (!stopTouched) $('stop').value = defStop(price);
+  const s = Math.max(0.05, v('stop'));
+  document.body.classList.toggle('empty', !(cap > 0 && price > 0));
+  $('lotBox').hidden = mode !== 'fno';
+  $('afford').hidden = true;
+  const url = location.protocol.startsWith('http') ? location.href.split('#')[0].split('?')[0] : '';
+  $('share').href = 'https://wa.me/?text=' + encodeURIComponent(t.shareMsg + ' ' + url);
+  $('guides').href = lang + '/index.html';
+  $('tabIdx').href = './?lang=' + lang;
+  $('howText').textContent = t.howText;
+  $('dayRs').textContent = inr(cap * 0.02); $('dayN').textContent = t.dayN;
+  if (!(cap > 0 && price > 0)) return;
+  const showAll = on => { $('blowCard').style.display = on ? '' : 'none'; };
+
+  if (mode === 'cash'){
+    const perSh = s + price * CHG_RATE;
+    const nCash = Math.floor(cap / price), nRisk = Math.floor(cap * 0.01 / perSh);
+    const n = Math.min(nCash, nRisk);
+    $('heroL').textContent = t.heroCash;
+    $('chg').textContent = inr(Math.max(1, n) * price * CHG_RATE);
+    $('maxBuy').textContent = inr(cap);
+    if (nCash < 1){
+      $('hero').className = 'hero res r'; $('safe').textContent = t.tooDear;
+      $('safe').style.fontSize = '1.6rem'; $('exitP').textContent = '';
+      $('safeP').textContent = fill(t.tooDearP, {c: inr(cap), p: num(price)}); showAll(false); return;
+    }
+    $('safe').style.fontSize = '';
+    const nn = Math.max(1, n), loss = nn * perSh, k = Math.floor(cap / loss);
+    $('hero').className = 'hero res ' + (k >= 50 ? '' : k >= 20 ? 'a' : 'r');
+    $('safe').textContent = nn.toLocaleString('en-IN') + ' ' + (nn === 1 ? t.sh1 : t.shN);
+    $('exitP').textContent = fill(t.exitP, {x: num(Math.max(0, price - s)), s: num(s)});
+    $('safeP').textContent = fill(t.safeP, {loss: inr(loss), k: k});
+    const nLev = Math.floor(cap * LEV / price);
+    $('rows').innerHTML = row(`${t.rSafe}: ${nn.toLocaleString('en-IN')} ${nn === 1 ? t.sh1 : t.shN}`, loss, cap)
+      + row(`${t.rAll}: ${nCash.toLocaleString('en-IN')} ${nCash === 1 ? t.sh1 : t.shN}`, nCash * perSh, cap)
+      + row(`${t.rLev}: ${nLev.toLocaleString('en-IN')} ${t.shN}`, nLev * perSh, cap);
+    showAll(true);
+  } else {
+    const lot = Math.round(v('lot'));
+    $('heroL').textContent = t.heroFno;
+    $('maxBuy').textContent = inr(cap);
+    if (!(lot >= 1)){
+      $('hero').className = 'hero res a'; $('safe').textContent = t.needLot; $('safe').style.fontSize = '1.6rem';
+      $('exitP').textContent = ''; $('safeP').textContent = t.needLotP; $('chg').textContent = inr(FNO_CHG); showAll(false); return;
+    }
+    $('safe').style.fontSize = '';
+    const per = s * lot + FNO_CHG, safe = Math.max(1, Math.floor(cap * 0.01 / per));
+    const loss = safe * per, k = Math.floor(cap / loss);
+    $('hero').className = 'hero res ' + (k >= 50 ? '' : k >= 20 ? 'a' : 'r');
+    $('safe').textContent = safe + ' ' + (safe === 1 ? t.lot1 : t.lotN);
+    $('exitP').textContent = fill(t.exitP, {x: num(Math.max(0, price - s)), s: num(s)});
+    $('safeP').textContent = fill(t.safeP, {loss: inr(per), k: k});
+    $('chg').textContent = inr(FNO_CHG) + ' / ' + t.lot1;
+    const margin = price * lot * 0.2, aff = Math.floor(cap / (safe * lot));
+    $('afford').hidden = false;
+    $('afford').textContent = fill(t.afford, {p: num(aff), m: inr(margin), warn: margin > cap ? t.noFut : ''});
+    $('rows').innerHTML = [1, 2, 3, 5, 10].filter(l => l !== safe).concat([safe]).sort((a, b) => a - b)
+      .map(l => row(`${l} ${l === 1 ? t.lot1 : t.lotN}`, l * per, cap)).join('');
+    showAll(true);
+  }
+}
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; if (T[lang][k]) el.textContent = T[lang][k]; });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  calc();
+}
+document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); calc();
+}));
+$('stop').addEventListener('input', () => { stopTouched = true; calc(); });
+['capital','price','lot'].forEach(id => $(id).addEventListener('input', calc));
+$('price').addEventListener('input', () => { if (!stopTouched) calc(); });
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; applyLang(); }));
+applyLang();
+}
+</script>
+</body>
+</html>

@@ -7,6 +7,8 @@ Type the money in your trading account. SafeLot shows, in rupees and points:
 - your daily stop, the charges on every trade, and what it takes to win back a loss
 - your growth ladder: when to add the next lot, and when to step back down
 
+**Two tools:** Index options (NIFTY, BANKNIFTY, SENSEX) on the main page, and Shares / Stocks (`stocks.html`): type your money and the share price to see how many shares are safe, where to exit, and what leverage does to your account.
+
 Works in English, हिंदी and ગુજરાતી. One page, free, no sign-up. Nothing you type leaves your phone.
 
 Guides for new traders: `en/`, `hi/`, `gu/` folders.
