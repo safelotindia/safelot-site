@@ -41,6 +41,7 @@
   .gC{color:var(--g)}.aC{color:var(--a)}.rC{color:var(--r)}
   h3{margin:0 0 6px;font-size:1.05rem}
   .pt td:first-child{white-space:normal;padding-right:12px}
+  .pt td .mute{white-space:normal}
   tr.here td{font-weight:800;background:light-dark(#eef6f1,#1e2c25)}
   .mute{color:var(--mute);font-size:.85rem}
   .big2{font-size:1.5rem;font-weight:800}
@@ -83,9 +84,25 @@
   <div class="hero res" id="hero">
     <div class="l" id="heroL"></div>
     <div class="v" id="safe"></div>
-    <p id="exitP" style="font-weight:700"></p>
     <p id="safeP"></p>
     <p id="afford" hidden></p>
+  </div>
+
+  <div class="card res" id="planCard">
+    <h3 data-t="plTitle">Your trade plan: exits first, then entry</h3>
+    <div class="chips" id="dirs" style="margin-top:4px">
+      <button data-dir="buy" class="on" data-t="dBuy">Buy (price going up)</button>
+      <button data-dir="sell" data-t="dSell">Sell first (price going down)</button>
+    </div>
+    <table class="pt" style="margin-top:8px"><tbody>
+      <tr><td><span class="dot" style="background:var(--r)"></span><span data-t="plWrong">Exit if wrong</span></td><td><b id="plW" class="rC"></b><div class="mute" id="plWn"></div></td></tr>
+      <tr><td><span class="dot" style="background:var(--g)"></span><span data-t="plRight">Exit if right</span></td><td><b id="plR" class="gC"></b><div class="mute" id="plRn"></div></td></tr>
+      <tr><td><span class="dot" style="background:var(--a)"></span><span data-t="plTimeL">Exit by time</span></td><td><b data-t="plTime">3:15 pm</b><div class="mute" data-t="plTimeN">close intraday (MIS) trades</div></td></tr>
+      <tr><td><span class="dot" style="background:var(--ink)"></span><span data-t="pDay">Stop for the day after losing</span></td><td><b id="plDay"></b><div class="mute" id="plDayN"></div></td></tr>
+    </tbody></table>
+    <p id="plWin" style="margin:10px 0 4px;font-weight:700"></p>
+    <p class="mute" id="plSell" data-t="plSellN" style="margin:0 0 4px" hidden>Sell first works only in intraday.</p>
+    <p class="mute" data-t="plRule" style="margin:0">Write these 4 exits down before you place the order. Never move the red exit further away.</p>
   </div>
 
   <div class="card res" id="blowCard">
@@ -186,10 +203,13 @@ const T = {
   disc:"ફક્ત શિક્ષણ માટેનું કેલ્ક્યુલેટર. તે કોઈ શેર, ઓપ્શન કે ટ્રેડની સલાહ આપતું નથી અને ફક્ત તમે લખેલા નંબર વાપરે છે. તમે લખેલું કંઈ પણ તમારા ફોન કે કમ્પ્યુટરની બહાર જતું નથી. ટ્રેડિંગમાં જોખમ છે.",
   guidesL:"ગાઇડ: નવા ટ્રેડરો માટે સીધા જવાબ",made:"એક ટ્રેડરે, ટ્રેડરો માટે બનાવ્યું."}
 };
+Object.assign(T.en,{plTitle:"Your trade plan: exits first, then entry",dBuy:"Buy (price going up)",dSell:"Sell first (price going down)",plWrong:"Exit if wrong",plRight:"Exit if right",plTimeL:"Exit by time",plTime:"3:15 pm",plTimeN:"close intraday (MIS) trades",plWn:"₹{d} per share against you · loss {loss}",plRn:"₹{d} per share in your favour · profit {gain}",plWin:"Right in just {w} of 10 such trades = you don't lose money (after charges).",plWinX:"Charges eat this whole move. Skip this trade.",plSellN:"Sell first works only in intraday.",plRule:"Write these 4 exits down before you place the order. Never move the red exit further away."});
+Object.assign(T.hi,{plTitle:"आपका ट्रेड प्लान: पहले एग्ज़िट, फिर एंट्री",dBuy:"खरीदें (भाव ऊपर जाएगा)",dSell:"पहले बेचें (भाव नीचे जाएगा)",plWrong:"गलत हुए तो निकलें",plRight:"सही हुए तो निकलें",plTimeL:"समय पर निकलें",plTime:"3:15 PM",plTimeN:"इंट्राडे (MIS) ट्रेड बंद करें",plWn:"हर शेयर पर ₹{d} उल्टा · नुकसान {loss}",plRn:"हर शेयर पर ₹{d} सही दिशा में · मुनाफ़ा {gain}",plWin:"ऐसे 10 में से सिर्फ़ {w} ट्रेड सही हों = पैसा नहीं घटेगा (चार्ज के बाद)।",plWinX:"चार्ज ही इस पूरी चाल को खा जाते हैं। ऐसा ट्रेड छोड़ दें।",plSellN:"पहले बेचना सिर्फ़ इंट्राडे में होता है।",plRule:"ऑर्डर लगाने से पहले ये 4 एग्ज़िट लिख लें। लाल एग्ज़िट को कभी और दूर न खिसकाएं।"});
+Object.assign(T.gu,{plTitle:"તમારો ટ્રેડ પ્લાન: પહેલાં એક્ઝિટ, પછી એન્ટ્રી",dBuy:"ખરીદો (ભાવ ઉપર જશે)",dSell:"પહેલાં વેચો (ભાવ નીચે જશે)",plWrong:"ખોટા પડો તો નીકળો",plRight:"સાચા પડો તો નીકળો",plTimeL:"સમયે નીકળો",plTime:"3:15 PM",plTimeN:"ઇન્ટ્રાડે (MIS) ટ્રેડ બંધ કરો",plWn:"દરેક શેર પર ₹{d} ઊલટું · નુકસાન {loss}",plRn:"દરેક શેર પર ₹{d} સાચી દિશામાં · નફો {gain}",plWin:"આવા 10માંથી ફક્ત {w} ટ્રેડ સાચા પડે = પૈસા નહીં ઘટે (ચાર્જ પછી).",plWinX:"ચાર્જ જ આ આખી ચાલ ખાઈ જાય છે. આવો ટ્રેડ છોડી દો.",plSellN:"પહેલાં વેચવું ફક્ત ઇન્ટ્રાડેમાં થાય છે.",plRule:"ઓર્ડર મૂકતાં પહેલાં આ 4 એક્ઝિટ લખી લો. લાલ એક્ઝિટને ક્યારેય વધુ દૂર ન ખસેડો."});
 const CHG_RATE = 0.001;   // all-in charges ≈ ₹1 per ₹1,000 traded (buy + sell), shares
 const FNO_CHG = 65;       // per lot, buy + sell, F&O (approx.)
 const LEV = 5;            // typical intraday MIS leverage
-let lang = 'en', mode = 'cash', stopTouched = false;
+let lang = 'en', mode = 'cash', dir = 'buy', stopTouched = false;
 try { const q = new URLSearchParams(location.search).get('lang'), nl = (navigator.language || '').slice(0, 2);
   if (['en','hi','gu'].includes(q)) lang = q; else if (['hi','gu'].includes(nl)) lang = nl; } catch (e) {}
 const $ = id => document.getElementById(id);
@@ -204,6 +224,20 @@ function row(label, loss, cap){
   const c = n >= 50 ? 'g' : n >= 20 ? 'a' : 'r';
   const col = c === 'g' ? 'var(--g)' : c === 'a' ? 'var(--a)' : 'var(--r)';
   return `<tr><td style="white-space:normal"><span class="dot" style="background:${col}"></span>${label}</td><td>${inr(loss)}</td><td class="${c}C"><b>${n}</b></td></tr>`;
+}
+
+function plan(t, price, s, units, R, C){
+  // units = shares or lots held; R = loss per unit at the red exit; C = charges per unit (buy + sell)
+  const sg = dir === 'buy' ? 1 : -1;
+  $('plW').textContent = '₹' + num(Math.max(0, price - sg * s));
+  $('plWn').textContent = fill(t.plWn, {d: num(s), loss: inr(units * (R + C))});
+  $('plR').textContent = '₹' + num(Math.max(0, price + sg * 2 * s));
+  $('plRn').textContent = fill(t.plRn, {d: num(2 * s), gain: inr(units * (2 * R - C))});
+  $('plDay').textContent = $('dayRs').textContent; $('plDayN').textContent = $('dayN').textContent;
+  const w = 2 * R > C ? Math.ceil(10 * (R + C) / (3 * R) - 1e-9) : 99;
+  $('plWin').textContent = w <= 9 ? fill(t.plWin, {w: w}) : t.plWinX;
+  $('plWin').className = w <= 5 ? 'gC' : w <= 9 ? 'aC' : 'rC';
+  $('plSell').hidden = dir !== 'sell';
 }
 
 function calc(){
@@ -221,7 +255,7 @@ function calc(){
   $('howText').textContent = t.howText;
   $('dayRs').textContent = inr(cap * 0.02); $('dayN').textContent = t.dayN;
   if (!(cap > 0 && price > 0)) return;
-  const showAll = on => { $('blowCard').style.display = on ? '' : 'none'; };
+  const showAll = on => { $('blowCard').style.display = on ? '' : 'none'; $('planCard').style.display = on ? '' : 'none'; };
 
   if (mode === 'cash'){
     const perSh = s + price * CHG_RATE;
@@ -232,15 +266,15 @@ function calc(){
     $('maxBuy').textContent = inr(cap);
     if (nCash < 1){
       $('hero').className = 'hero res r'; $('safe').textContent = t.tooDear;
-      $('safe').style.fontSize = '1.6rem'; $('exitP').textContent = '';
+      $('safe').style.fontSize = '1.6rem';
       $('safeP').textContent = fill(t.tooDearP, {c: inr(cap), p: num(price)}); showAll(false); return;
     }
     $('safe').style.fontSize = '';
     const nn = Math.max(1, n), loss = nn * perSh, k = Math.floor(cap / loss);
     $('hero').className = 'hero res ' + (k >= 50 ? '' : k >= 20 ? 'a' : 'r');
     $('safe').textContent = nn.toLocaleString('en-IN') + ' ' + (nn === 1 ? t.sh1 : t.shN);
-    $('exitP').textContent = fill(t.exitP, {x: num(Math.max(0, price - s)), s: num(s)});
     $('safeP').textContent = fill(t.safeP, {loss: inr(loss), k: k});
+    plan(t, price, s, nn, s, price * CHG_RATE);
     const nLev = Math.floor(cap * LEV / price);
     $('rows').innerHTML = row(`${t.rSafe}: ${nn.toLocaleString('en-IN')} ${nn === 1 ? t.sh1 : t.shN}`, loss, cap)
       + row(`${t.rAll}: ${nCash.toLocaleString('en-IN')} ${nCash === 1 ? t.sh1 : t.shN}`, nCash * perSh, cap)
@@ -252,15 +286,15 @@ function calc(){
     $('maxBuy').textContent = inr(cap);
     if (!(lot >= 1)){
       $('hero').className = 'hero res a'; $('safe').textContent = t.needLot; $('safe').style.fontSize = '1.6rem';
-      $('exitP').textContent = ''; $('safeP').textContent = t.needLotP; $('chg').textContent = inr(FNO_CHG); showAll(false); return;
+      $('safeP').textContent = t.needLotP; $('chg').textContent = inr(FNO_CHG); showAll(false); return;
     }
     $('safe').style.fontSize = '';
     const per = s * lot + FNO_CHG, safe = Math.max(1, Math.floor(cap * 0.01 / per));
     const loss = safe * per, k = Math.floor(cap / loss);
     $('hero').className = 'hero res ' + (k >= 50 ? '' : k >= 20 ? 'a' : 'r');
     $('safe').textContent = safe + ' ' + (safe === 1 ? t.lot1 : t.lotN);
-    $('exitP').textContent = fill(t.exitP, {x: num(Math.max(0, price - s)), s: num(s)});
-    $('safeP').textContent = fill(t.safeP, {loss: inr(per), k: k});
+    $('safeP').textContent = fill(t.safeP, {loss: inr(loss), k: k});
+    plan(t, price, s, safe, s * lot, FNO_CHG);
     $('chg').textContent = inr(FNO_CHG) + ' / ' + t.lot1;
     const margin = price * lot * 0.2, aff = Math.floor(cap / (safe * lot));
     $('afford').hidden = false;
@@ -279,6 +313,9 @@ function applyLang(){
 }
 document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => {
   mode = b.dataset.mode; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b)); calc();
+}));
+document.querySelectorAll('#dirs button').forEach(b => b.addEventListener('click', () => {
+  dir = b.dataset.dir; document.querySelectorAll('#dirs button').forEach(x => x.classList.toggle('on', x === b)); calc();
 }));
 $('stop').addEventListener('input', () => { stopTouched = true; calc(); });
 ['capital','price','lot'].forEach(id => $(id).addEventListener('input', calc));
