@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position size calculator for any market (futures, forex, options, stocks) | SafeLot</title>
+<meta name="description" content="How many contracts, lots or shares can your account survive? Free position size calculator for futures, forex, options and stocks, with your exits. Education only.">
+<link rel="canonical" href="https://safelotindia.github.io/safelot-site/global.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#1d2321,#e9eeea);--mute:light-dark(#5f6b66,#9fb0a8);--line:light-dark(#dfe4e0,#2c3530);--g:#1f7a4d;--r:#b3261e;--a:#a86a00}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:640px;margin:0 auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.brand{font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none}header a.sm{color:var(--ink);font-size:.9rem}
+h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.15;margin:6px 0 8px}.mute{color:var(--mute);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;font-weight:700;margin:12px 0 4px}label:first-child{margin-top:0}
+input,select{width:100%;font:inherit;font-size:1.15rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.big{font-size:2.4rem;font-weight:900;line-height:1.1}.gC{color:var(--g)}.rC{color:var(--r)}.aC{color:var(--a)}
+table{width:100%;border-collapse:collapse}td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font:inherit;font-size:.95rem;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.chips button.on{background:var(--ink);color:var(--bg)}
+.warn{border-color:#e0b4ad}footer{font-size:.8rem;color:var(--mute);margin:18px 0 40px}footer a{color:var(--mute)}
+</style>
+
+<!--sl-head--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1f7a4d"><!--/sl-head-->
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="global.html">SafeLot</a><a class="sm" href="index.html">India: NIFTY / shares tools →</a></header>
+<h1>How big can your trade be, and still let you survive?</h1>
+<p class="mute">Any market: futures, forex, options, stocks. One rule: a bad trade should cost about 1% of your account, never your account.</p>
+
+<div class="card">
+  <label for="acct">Money in your trading account</label>
+  <div class="row3"><select id="cur" aria-label="Currency"><option>$</option><option>€</option><option>£</option><option>₹</option><option>¥</option><option>A$</option><option>C$</option></select><input id="acct" type="number" inputmode="decimal" min="0" value="10000"></div>
+  <label for="mkt">What do you trade?</label>
+  <select id="mkt">
+    <option value="50|5|points">US futures: E-mini S&amp;P 500 (ES)</option>
+    <option value="5|2|points">US futures: Micro E-mini S&amp;P (MES)</option>
+    <option value="20|5|points">US futures: E-mini Nasdaq (NQ)</option>
+    <option value="2|2|points">US futures: Micro Nasdaq (MNQ)</option>
+    <option value="10|7|pips">Forex: standard lot (100k)</option>
+    <option value="1|0.7|pips" selected>Forex: mini lot (10k)</option>
+    <option value="0.1|0.07|pips">Forex: micro lot (1k)</option>
+    <option value="100|1.3|$ of premium">Options: 1 US contract (100 shares)</option>
+    <option value="1|0|$ per share">Stocks: 1 share</option>
+    <option value="custom">Something else (enter value per point)</option>
+  </select>
+  <div class="row">
+    <div><label for="stop">Your stop distance (<span id="unit">pips</span>)</label><input id="stop" type="number" inputmode="decimal" min="0" value="20"></div>
+    <div><label for="vpp">Value of 1 <span id="unit2">pip</span>, per unit</label><input id="vpp" type="number" inputmode="decimal" min="0" value="10"></div>
+  </div>
+  <label for="cost">Costs per unit, open + close (commission + spread)</label>
+  <input id="cost" type="number" inputmode="decimal" min="0" value="7">
+  <p class="mute" style="margin:8px 0 0">Presets are typical values in US dollars; check your broker. Use the same currency as your account.</p>
+</div>
+
+<div class="card" id="res">
+  <div class="mute">Safe size</div>
+  <div class="big gC" id="safe">–</div>
+  <p id="line" style="font-weight:700;margin:8px 0 0"></p>
+  <table style="margin-top:8px"><tbody>
+    <tr><td>One bad trade costs</td><td id="loss"></td></tr>
+    <tr><td>Share of your account</td><td id="pct"></td></tr>
+    <tr><td>Bad trades in a row you survive</td><td id="surv"></td></tr>
+    <tr><td>Same account at 10× that size survives</td><td id="surv10" class="rC"></td></tr>
+  </tbody></table>
+</div>
+
+<div class="card">
+  <h2 style="font-size:1.1rem;margin:0 0 6px">Your trade plan: exits first, then entry</h2>
+  <div class="chips" id="dirs"><button data-d="1" class="on">Buy / long</button><button data-d="-1">Sell / short</button></div>
+  <label for="entry">Your entry price (optional)</label>
+  <input id="entry" type="number" inputmode="decimal" min="0" placeholder="type your own price">
+  <table id="plan" style="margin-top:8px" hidden><tbody>
+    <tr><td>🔴 Exit if wrong</td><td id="pw" class="rC"></td></tr>
+    <tr><td>🟢 Exit if right (2× the risk)</td><td id="pr" class="gC"></td></tr>
+    <tr><td>✋ Stop for the day after losing</td><td id="pd"></td></tr>
+  </tbody></table>
+  <p id="win" style="font-weight:700;margin:10px 0 0"></p>
+  <p class="mute" style="margin:6px 0 0">Write your exits down before you enter. Never move the red exit further away. Fast markets can fill worse than your exit.</p>
+</div>
+
+<div class="card warn">
+  <p style="margin:0"><b>This is a worldwide problem.</b> In Europe, regulators found that 74–89% of retail CFD accounts lose money. In India, SEBI found that about 9 in 10 individual F&amp;O traders lost money in FY26. The common killers: size too big, no exit decided.</p>
+  <p class="mute" style="margin:8px 0 0">Sources: <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors" target="_blank" rel="noopener">ESMA (2018)</a> · <a href="https://www.businesstoday.in/markets/story/rs91685-cr-lost-88-of-individual-traders-lost-money-in-fy26-options-drove-92-of-losses-550474-2026-08-21" target="_blank" rel="noopener">SEBI FY26 study (Business Today)</a></p>
+</div>
+
+<footer>
+  <p>Education only. SafeLot does not recommend any security, contract or trade, predict prices or promise profit. Contract values, costs and margins change; check your broker. Leveraged trading carries high risk.</p>
+  <p>SafeLot · Follow any strategy. We keep you alive. · <a href="en/how-safelot-calculates.html">How SafeLot calculates</a> · <a href="index.html">India tools</a></p>
+<!--sl-copy--><p style="font-size:.78rem">© 2026 SafeLot. All rights reserved. Free to use; copying for commercial use is not allowed (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">licence</a>).</p><!--/sl-copy--></footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const v = id => { const x = parseFloat($(id).value); return isFinite(x) ? x : 0; };
+let dir = 1;
+const money = x => $('cur').value + (Math.round(x * 100) / 100).toLocaleString('en-US', {maximumFractionDigits: 2});
+const px = x => (Math.round(x * 100000) / 100000).toLocaleString('en-US', {maximumFractionDigits: 5});
+const UNITS = {points: ['points', 'point', 'contracts', 'contract'], pips: ['pips', 'pip', 'lots', 'lot'], '$ of premium': ['$ of premium', '$1 of premium', 'contracts', 'contract'], '$ per share': ['$ per share', '$1 move', 'shares', 'share']};
+let unit = UNITS.pips;
+function preset(){
+  const m = $('mkt').value;
+  if (m === 'custom') { unit = ['points', 'point', 'units', 'unit']; }
+  else { const [val, cost, u] = m.split('|'); $('vpp').value = val; $('cost').value = cost; unit = UNITS[u]; }
+  $('unit').textContent = unit[0]; $('unit2').textContent = unit[1]; calc();
+}
+function calc(){
+  const acct = v('acct'), stop = v('stop'), vpp = v('vpp'), cost = v('cost');
+  const per = stop * vpp + cost;                                  // one bad trade on 1 unit
+  if (!(acct > 0) || !(per > 0)) { $('safe').textContent = '–'; $('line').textContent = 'Type your account money and stop.'; ['loss','pct','surv','surv10'].forEach(i => $(i).textContent = ''); $('plan').hidden = true; $('win').textContent = ''; return; }
+  const raw = Math.floor(acct * 0.01 / per + 1e-9), safe = Math.max(1, raw), loss = safe * per;
+  const name = n => n === 1 ? unit[3] : unit[2];
+  $('safe').textContent = safe.toLocaleString('en-US') + ' ' + name(safe);
+  $('safe').className = 'big ' + (raw >= 1 ? 'gC' : 'rC');
+  $('line').textContent = raw >= 1 ? 'One bad trade stays near 1% of your account.' : 'Even 1 ' + unit[3] + ' is too big: one bad trade takes ' + (per / acct * 100).toFixed(1) + '% of your account. Use a smaller unit or a tighter stop.';
+  $('line').className = raw >= 1 ? '' : 'rC';
+  $('loss').textContent = money(loss); $('pct').textContent = (loss / acct * 100).toFixed(1) + '%';
+  $('surv').textContent = Math.floor(acct / loss + 1e-9);
+  $('surv10').textContent = Math.floor(acct / (loss * 10) + 1e-9);
+  const e = v('entry'); $('plan').hidden = !(e > 0);
+  if (e > 0) {
+    const s = unit[0] === 'pips' ? stop * (e > 20 ? 0.01 : 0.0001) : stop;   // yen pairs: 1 pip = 0.01
+    $('pw').textContent = px(Math.max(0, e - dir * s)); $('pr').textContent = px(Math.max(0, e + dir * 2 * s));
+    $('pd').textContent = money(Math.max(2 * loss, acct * 0.02));
+  }
+  const R = stop * vpp, w = 2 * R > cost ? Math.ceil(10 * (R + cost) / (3 * R) - 1e-9) : 99;
+  $('win').textContent = w <= 9 ? 'Exits at 1× wrong and 2× right: being right in just ' + w + ' of 10 trades means you don\'t lose money (after costs).' : 'Costs eat this whole move. Skip trades this small.';
+  $('win').className = w <= 5 ? 'gC' : w <= 9 ? 'aC' : 'rC';
+}
+$('mkt').addEventListener('change', preset);
+['acct','stop','vpp','cost','entry'].forEach(i => $(i).addEventListener('input', calc));
+$('cur').addEventListener('change', calc);
+document.querySelectorAll('#dirs button').forEach(b => b.addEventListener('click', () => { dir = +b.dataset.d; document.querySelectorAll('#dirs button').forEach(x => x.classList.toggle('on', x === b)); calc(); }));
+preset();
+</script>
+</body>
+</html>

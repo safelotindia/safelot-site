@@ -1,0 +1,14 @@
+{
+  "name": "SafeLot — safe lot size calculator",
+  "short_name": "SafeLot",
+  "description": "How many lots or shares your money can safely trade, with your exits. Free, education only.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f7a4d",
+  "theme_color": "#1f7a4d",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

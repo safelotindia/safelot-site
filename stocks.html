@@ -53,6 +53,8 @@
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!--sl-head--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1f7a4d"><!--/sl-head-->
 </head>
 <body>
 <div class="wrap">
@@ -103,6 +105,7 @@
     <p id="plWin" style="margin:10px 0 4px;font-weight:700"></p>
     <p class="mute" id="plSell" data-t="plSellN" style="margin:0 0 4px" hidden>Sell first works only in intraday.</p>
     <p class="mute" data-t="plRule" style="margin:0">Write these 4 exits down before you place the order. Never move the red exit further away.</p>
+    <p class="mute" data-t="plFill" style="margin:6px 0 0">Fast markets can fill worse than your exit, so a real loss can be a little bigger.</p>
   </div>
 
   <div class="card res" id="blowCard">
@@ -138,8 +141,9 @@
   <footer>
     <p data-t="disc">Educational calculator only. It does not recommend any stock, option or trade, and uses only the numbers you enter. Nothing you type leaves your phone or computer. Trading carries risk.</p>
     <p><a href="" id="guides" data-t="guidesL">Guides: plain answers for new traders</a></p>
+    <p><a href="" id="howL" data-t="howL">How SafeLot calculates</a> · <a href="global.html" data-t="gloL">Other markets, worldwide →</a></p>
     <p>SafeLot · <span data-t="made">Made by a trader, for traders.</span> · Open source</p>
-  </footer>
+  <!--sl-copy--><p style="font-size:.78rem">© 2026 SafeLot. All rights reserved. Free to use; copying for commercial use is not allowed (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">licence</a>).</p><!--/sl-copy--></footer>
 </div>
 
 <script>
@@ -203,6 +207,9 @@ const T = {
   disc:"ફક્ત શિક્ષણ માટેનું કેલ્ક્યુલેટર. તે કોઈ શેર, ઓપ્શન કે ટ્રેડની સલાહ આપતું નથી અને ફક્ત તમે લખેલા નંબર વાપરે છે. તમે લખેલું કંઈ પણ તમારા ફોન કે કમ્પ્યુટરની બહાર જતું નથી. ટ્રેડિંગમાં જોખમ છે.",
   guidesL:"ગાઇડ: નવા ટ્રેડરો માટે સીધા જવાબ",made:"એક ટ્રેડરે, ટ્રેડરો માટે બનાવ્યું."}
 };
+Object.assign(T.en,{howL:'How SafeLot calculates',gloL:'Other markets, worldwide →',plFill:'Fast markets can fill worse than your exit, so a real loss can be a little bigger.'});
+Object.assign(T.hi,{howL:'SafeLot कैसे गणना करता है',gloL:'दूसरे बाज़ार, दुनिया भर →',plFill:'तेज़ बाज़ार में ऑर्डर एग्ज़िट से खराब भाव पर भर सकता है, इसलिए असली नुकसान थोड़ा ज़्यादा हो सकता है।'});
+Object.assign(T.gu,{howL:'SafeLot કેવી રીતે ગણતરી કરે છે',gloL:'બીજા બજાર, દુનિયાભરમાં →',plFill:'ઝડપી બજારમાં ઓર્ડર એક્ઝિટથી ખરાબ ભાવે ભરાઈ શકે, એટલે સાચું નુકસાન થોડું વધુ થઈ શકે.'});
 Object.assign(T.en,{plTitle:"Your trade plan: exits first, then entry",dBuy:"Buy (price going up)",dSell:"Sell first (price going down)",plWrong:"Exit if wrong",plRight:"Exit if right",plTimeL:"Exit by time",plTime:"3:15 pm",plTimeN:"close intraday (MIS) trades",plWn:"₹{d} per share against you · loss {loss}",plRn:"₹{d} per share in your favour · profit {gain}",plWin:"Right in just {w} of 10 such trades = you don't lose money (after charges).",plWinX:"Charges eat this whole move. Skip this trade.",plSellN:"Sell first works only in intraday.",plRule:"Write these 4 exits down before you place the order. Never move the red exit further away."});
 Object.assign(T.hi,{plTitle:"आपका ट्रेड प्लान: पहले एग्ज़िट, फिर एंट्री",dBuy:"खरीदें (भाव ऊपर जाएगा)",dSell:"पहले बेचें (भाव नीचे जाएगा)",plWrong:"गलत हुए तो निकलें",plRight:"सही हुए तो निकलें",plTimeL:"समय पर निकलें",plTime:"3:15 PM",plTimeN:"इंट्राडे (MIS) ट्रेड बंद करें",plWn:"हर शेयर पर ₹{d} उल्टा · नुकसान {loss}",plRn:"हर शेयर पर ₹{d} सही दिशा में · मुनाफ़ा {gain}",plWin:"ऐसे 10 में से सिर्फ़ {w} ट्रेड सही हों = पैसा नहीं घटेगा (चार्ज के बाद)।",plWinX:"चार्ज ही इस पूरी चाल को खा जाते हैं। ऐसा ट्रेड छोड़ दें।",plSellN:"पहले बेचना सिर्फ़ इंट्राडे में होता है।",plRule:"ऑर्डर लगाने से पहले ये 4 एग्ज़िट लिख लें। लाल एग्ज़िट को कभी और दूर न खिसकाएं।"});
 Object.assign(T.gu,{plTitle:"તમારો ટ્રેડ પ્લાન: પહેલાં એક્ઝિટ, પછી એન્ટ્રી",dBuy:"ખરીદો (ભાવ ઉપર જશે)",dSell:"પહેલાં વેચો (ભાવ નીચે જશે)",plWrong:"ખોટા પડો તો નીકળો",plRight:"સાચા પડો તો નીકળો",plTimeL:"સમયે નીકળો",plTime:"3:15 PM",plTimeN:"ઇન્ટ્રાડે (MIS) ટ્રેડ બંધ કરો",plWn:"દરેક શેર પર ₹{d} ઊલટું · નુકસાન {loss}",plRn:"દરેક શેર પર ₹{d} સાચી દિશામાં · નફો {gain}",plWin:"આવા 10માંથી ફક્ત {w} ટ્રેડ સાચા પડે = પૈસા નહીં ઘટે (ચાર્જ પછી).",plWinX:"ચાર્જ જ આ આખી ચાલ ખાઈ જાય છે. આવો ટ્રેડ છોડી દો.",plSellN:"પહેલાં વેચવું ફક્ત ઇન્ટ્રાડેમાં થાય છે.",plRule:"ઓર્ડર મૂકતાં પહેલાં આ 4 એક્ઝિટ લખી લો. લાલ એક્ઝિટને ક્યારેય વધુ દૂર ન ખસેડો."});
@@ -250,7 +257,7 @@ function calc(){
   $('afford').hidden = true;
   const url = location.protocol.startsWith('http') ? location.href.split('#')[0].split('?')[0] : '';
   $('share').href = 'https://wa.me/?text=' + encodeURIComponent(t.shareMsg + ' ' + url);
-  $('guides').href = lang + '/index.html';
+  $('guides').href = lang + '/index.html'; $('howL').href = lang + '/how-safelot-calculates.html';
   $('tabIdx').href = './?lang=' + lang;
   $('howText').textContent = t.howText;
   $('dayRs').textContent = inr(cap * 0.02); $('dayN').textContent = t.dayN;
@@ -321,6 +328,10 @@ $('stop').addEventListener('input', () => { stopTouched = true; calc(); });
 ['capital','price','lot'].forEach(id => $(id).addEventListener('input', calc));
 $('price').addEventListener('input', () => { if (!stopTouched) calc(); });
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; applyLang(); }));
+try { const P = new URLSearchParams(location.search), c = parseFloat(P.get('cap'));
+  if (c > 0) $('capital').value = Math.round(c);
+  const lt = P.get('lot'); if (lt && document.querySelector('#chips button[data-lot="' + parseInt(lt) + '"]')) document.querySelector('#chips button[data-lot="' + parseInt(lt) + '"]').click();
+} catch (e) {}
 applyLang();
 }
 </script>

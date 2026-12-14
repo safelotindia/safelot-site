@@ -16,3 +16,10 @@ Guides for new traders: `en/`, `hi/`, `gu/` folders.
 **Not advice.** SafeLot never recommends any stock, option or trade. Derivatives trading carries high risk.
 
 Licence: PolyForm Noncommercial 1.0.0 (free for personal use; commercial use needs a licence). See LICENSE.
+
+## Pages (13 Dec 2026)
+- `global.html` — position size calculator for any market (futures, forex, options, stocks), English.
+- `en|hi|gu/lots-for-<amount>.html` — "how many lots with ₹X" answers for 8 amounts.
+- `en|hi|gu/how-safelot-calculates.html` — every formula, its limits and sources.
+- Calculators accept `?cap=50000&lot=30&lang=hi` to open with numbers filled in.
+- Generators: `tools/gen_guides.py`, `tools/gen_money.py` (run gen_money.py; it regenerates everything + sitemap). Check: `tools/check_site.py`.
