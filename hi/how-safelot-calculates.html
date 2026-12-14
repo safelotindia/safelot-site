@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SafeLot कैसे गणना करता है | SafeLot</title>
 <meta name="description" content="SafeLot का हर फ़ॉर्मूला, उसके पीछे के आंकड़े, उसकी सीमाएं और स्रोत। गणित खुद जांचें।">
-<link rel="canonical" href="https://safelotindia.github.io/safelot-site/hi/how-safelot-calculates.html">
-<link rel="alternate" hreflang="en" href="https://safelotindia.github.io/safelot-site/en/how-safelot-calculates.html"><link rel="alternate" hreflang="hi" href="https://safelotindia.github.io/safelot-site/hi/how-safelot-calculates.html"><link rel="alternate" hreflang="gu" href="https://safelotindia.github.io/safelot-site/gu/how-safelot-calculates.html">
+<link rel="canonical" href="https://safelot.in/hi/how-safelot-calculates.html">
+<link rel="alternate" hreflang="en" href="https://safelot.in/en/how-safelot-calculates.html"><link rel="alternate" hreflang="hi" href="https://safelot.in/hi/how-safelot-calculates.html"><link rel="alternate" hreflang="gu" href="https://safelot.in/gu/how-safelot-calculates.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#1d2321,#e9eeea);--mute:light-dark(#5f6b66,#9fb0a8);--line:light-dark(#dfe4e0,#2c3530);--g:#1f7a4d}
 *{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;background:var(--bg);color:var(--ink)}
@@ -19,9 +19,6 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;border-bottom:1
 td.n{text-align:right;white-space:nowrap;font-weight:700}ul{padding-left:20px}li{margin:6px 0}
 .cta{display:block;background:var(--g);color:#fff;text-decoration:none;border-radius:14px;padding:18px;margin:20px 0;text-align:center}.cta b{font-size:1.2rem;display:block}
 .more a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}footer{font-size:.8rem;color:var(--mute);margin:20px 0 40px}.src a{color:var(--mute)}</style>
-
-
-
 <!--sl-head--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="theme-color" content="#1f7a4d"><script data-goatcounter="https://safelot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/sl-head-->
 </head>
 <body>
@@ -34,9 +31,7 @@ td.n{text-align:right;white-space:nowrap;font-weight:700}ul{padding-left:20px}li
 <p>SEBI के अनुसार FY26 में लगभग 10 में से 9 व्यक्तिगत F&amp;O ट्रेडरों को नुकसान हुआ। साइज़ और एग्ज़िट न होना, यही गलतियां SafeLot ठीक करता है।</p>
 <p class="src" style="font-size:.85rem">स्रोत: <a href="https://www.businesstoday.in/markets/story/rs91685-cr-lost-88-of-individual-traders-lost-money-in-fy26-options-drove-92-of-losses-550474-2026-08-21" rel="noopener" target="_blank">SEBI FY26 study (Business Today)</a> · <a href="https://www.moneylife.in/article/retail-fo-traders-lose-rs91685-crore-in-fy26-despite-sebi-curbs-average-loss-hits-rs117-lakh-govt/81318.html" rel="noopener" target="_blank">Govt reply in Rajya Sabha (Moneylife)</a> · <a href="https://openthemagazine.com/business/sebi-fo-loss-study-explained-why-9-in-10-retail-traders-lost-91685-crore-in-fy26" rel="noopener" target="_blank">SEBI study explained (Open)</a></p>
 <a class="cta" href="../index.html?lang=hi"><b>अपना नंबर देखें →</b>अपने ट्रेडिंग खाते का पैसा लिखें। 10 सेकंड, मुफ़्त।</a>
-
-
-<!--sl-share--><a href="https://wa.me/?text=%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A5%87%E0%A4%82%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20%E0%A4%AA%E0%A5%88%E0%A4%B8%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%A8%E0%A5%87%20%E0%A4%B2%E0%A5%89%E0%A4%9F%20%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%A4%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%A4%3A%20https%3A//safelotindia.github.io/safelot-site/hi/how-safelot-calculates.html" target="_blank" rel="noopener" style="display:block;text-align:center;border:2px solid #1f7a4d;color:#1f7a4d;border-radius:14px;padding:14px;margin:18px 0;font-weight:800;text-decoration:none">किसी ट्रेडर दोस्त को WhatsApp पर भेजें</a><!--/sl-share-->
+<!--sl-share--><a href="https://wa.me/?text=%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A5%87%E0%A4%82%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20%E0%A4%AA%E0%A5%88%E0%A4%B8%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%A8%E0%A5%87%20%E0%A4%B2%E0%A5%89%E0%A4%9F%20%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%A4%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%A4%3A%20https%3A//safelot.in/hi/how-safelot-calculates.html" target="_blank" rel="noopener" style="display:block;text-align:center;border:2px solid #1f7a4d;color:#1f7a4d;border-radius:14px;padding:14px;margin:18px 0;font-weight:800;text-decoration:none">किसी ट्रेडर दोस्त को WhatsApp पर भेजें</a><!--/sl-share-->
 <footer><p>केवल शिक्षा के लिए। SafeLot किसी शेयर, ऑप्शन या ट्रेड की सलाह नहीं देता। आंकड़े NIFTY पर आधारित हैं: लॉट साइज़ 65, 30 पॉइंट का खराब ट्रेड और प्रति लॉट लगभग ₹65 चार्ज। लॉट साइज़ बदलते हैं, अपने ब्रोकर ऐप में देखें। डेरिवेटिव्स ट्रेडिंग में बहुत जोखिम है।</p><p>SafeLot · कोई भी स्ट्रैटेजी अपनाएं। हम आपको टिकाए रखते हैं।</p><!--sl-copy--><p style="font-size:.78rem">© 2026 SafeLot. All rights reserved. Free to use; copying for commercial use is not allowed (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">licence</a>).</p><!--/sl-copy--></footer>
 </div>
 </body>
