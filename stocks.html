@@ -113,15 +113,15 @@
       <thead><tr><th data-t="cSize">How much you buy</th><th data-t="cOne">One bad trade takes</th><th data-t="cBlow">Bad trades until money is gone</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="mute" data-t="tNote">Green survives. Red blows up fast. Bad trades in a row happen to every trader.</p>
+    <p class="mute" data-t="tNote">Green: 1% or less of your money per bad trade (safe). Yellow: 1% to 3%, careful. Red: more than 3%, blows up fast. Bad trades in a row happen to every trader.</p>
   </div>
 
   <div class="card res">
     <h3 data-t="pTitle">Numbers that matter</h3>
     <table class="pt"><tbody>
       <tr><td data-t="pDay">Stop for the day after losing</td><td><b id="dayRs"></b><div class="mute" id="dayN"></div></td></tr>
-      <tr><td data-t="pChg">Charges on every trade (buy + sell)</td><td><b id="chg"></b></td></tr>
-      <tr><td data-t="pRule">Never buy more than</td><td><b id="maxBuy"></b></td></tr>
+      <tr><td data-t="pChg">Charges on every trade (buy + sell)</td><td><b id="chg"></b><div class="mute" id="chgN"></div></td></tr>
+      <tr><td data-t="pRule">Never buy more than your own money</td><td><b id="maxBuy"></b></td></tr>
     </tbody></table>
     <p class="mute" data-t="dNote">Leverage (MIS) lets you buy more than your money. It also makes each loss bigger. That is how most small accounts blow up.</p>
   </div>
@@ -152,14 +152,14 @@ const T = {
   tabIdx:"Index options",tabStk:"Shares / Stocks",
   heroCash:"You can buy",heroFno:"You can trade",sh1:"share",shN:"shares",lot1:"lot",lotN:"lots",
   exitP:"Exit if the price reaches ₹{x} (₹{s} per share against you).",
-  safeP:"One bad trade = {loss}. You survive about {k} bad trades in a row.",
+  safeP:"One bad trade = ₹{d} per share against you + charges = {loss}. You survive about {k} bad trades in a row.",
   tooDear:"This share costs more than your money",tooDearP:"With {c} you cannot buy even 1 share at ₹{p}. Pick a lower-priced share, or wait until your money grows.",
   needLot:"Type the lot size",needLotP:"Every stock has its own lot size. Find it in your broker app next to the contract name.",
   afford:"Options: buy only those priced up to ₹{p}. Futures need about {m} margin per lot{warn}.",noFut:" — more than your money, so futures are not for this account yet",
   tTitle:"When does each size blow up?",cSize:"How much you buy",cOne:"One bad trade takes",cBlow:"Bad trades until money is gone",
   rSafe:"Safe size",rAll:"All your money",rLev:"5× leverage (MIS)",rLots:"lots",
-  tNote:"Green survives. Red blows up fast. Bad trades in a row happen to every trader.",
-  pTitle:"Numbers that matter",pDay:"Stop for the day after losing",dayN:"= 2 bad trades",pChg:"Charges on every trade (buy + sell)",pRule:"Never buy more than",
+  tNote:"Green: 1% or less of your money per bad trade (safe). Yellow: 1% to 3%, careful. Red: more than 3%, blows up fast. Bad trades in a row happen to every trader.",
+  pTitle:"Numbers that matter",pDay:"Stop for the day after losing",dayN:"= {n} bad trades",dayN1:"= 1 bad trade",dayN0:"less than 1 bad trade: use a closer exit",chgN:"intraday · delivery costs more (STT)",pChg:"Charges on every trade (buy + sell)",pRule:"Never buy more than your own money",
   dNote:"Leverage (MIS) lets you buy more than your money. It also makes each loss bigger. That is how most small accounts blow up.",
   shareText:"Know a trader who should check this? Share the calculator, not your numbers.",shareBtn:"Share on WhatsApp",
   shareMsg:"How many shares should you buy so one bad trade stays small? Free check:",
@@ -171,14 +171,14 @@ const T = {
   tabIdx:"इंडेक्स ऑप्शन",tabStk:"शेयर / स्टॉक",
   heroCash:"आप खरीद सकते हैं",heroFno:"आप ट्रेड कर सकते हैं",sh1:"शेयर",shN:"शेयर",lot1:"लॉट",lotN:"लॉट",
   exitP:"भाव ₹{x} पर पहुंचे तो निकल जाएं (हर शेयर पर ₹{s} उल्टा)।",
-  safeP:"एक गलत ट्रेड = {loss}। आप लगातार लगभग {k} गलत ट्रेड झेल सकते हैं।",
+  safeP:"एक गलत ट्रेड = हर शेयर पर ₹{d} उल्टा + चार्ज = {loss}। आप लगातार लगभग {k} गलत ट्रेड झेल सकते हैं।",
   tooDear:"यह शेयर आपके पैसे से महंगा है",tooDearP:"{c} से ₹{p} वाला 1 शेयर भी नहीं खरीद सकते। कम भाव वाला शेयर चुनें, या पैसा बढ़ने तक रुकें।",
   needLot:"लॉट साइज़ लिखें",needLotP:"हर स्टॉक का लॉट साइज़ अलग होता है। ब्रोकर ऐप में कॉन्ट्रैक्ट के नाम के पास देखें।",
   afford:"ऑप्शन: सिर्फ़ ₹{p} तक के भाव वाले ही खरीदें। फ्यूचर्स में प्रति लॉट लगभग {m} मार्जिन लगता है{warn}।",noFut:" — यह आपके पैसे से ज़्यादा है, इसलिए अभी फ्यूचर्स इस खाते के लिए नहीं",
   tTitle:"कौन सा साइज़ कब डूबता है?",cSize:"आप कितना खरीदते हैं",cOne:"एक गलत ट्रेड का नुकसान",cBlow:"पैसा खत्म होने तक गलत ट्रेड",
   rSafe:"सुरक्षित साइज़",rAll:"पूरा पैसा",rLev:"5× लीवरेज (MIS)",rLots:"लॉट",
-  tNote:"हरा टिकता है। लाल जल्दी डूबता है। लगातार गलत ट्रेड हर ट्रेडर के साथ होते हैं।",
-  pTitle:"ज़रूरी नंबर",pDay:"इतना नुकसान होने पर दिन के लिए रुकें",dayN:"= 2 गलत ट्रेड",pChg:"हर ट्रेड पर चार्ज (खरीद + बिक्री)",pRule:"इससे ज़्यादा कभी न खरीदें",
+  tNote:"हरा: हर गलत ट्रेड में पैसे का 1% या कम (सुरक्षित)। पीला: 1% से 3%, सावधान। लाल: 3% से ज़्यादा, जल्दी डूबता है। लगातार गलत ट्रेड हर ट्रेडर के साथ होते हैं।",
+  pTitle:"ज़रूरी नंबर",pDay:"इतना नुकसान होने पर दिन के लिए रुकें",dayN:"= {n} गलत ट्रेड",dayN1:"= 1 गलत ट्रेड",dayN0:"1 गलत ट्रेड से कम: एग्ज़िट और पास रखें",chgN:"इंट्राडे · डिलीवरी में ज़्यादा (STT)",pChg:"हर ट्रेड पर चार्ज (खरीद + बिक्री)",pRule:"अपने पैसे से ज़्यादा कभी न खरीदें",
   dNote:"लीवरेज (MIS) से आप अपने पैसे से ज़्यादा खरीद सकते हैं। पर इससे हर नुकसान भी बड़ा होता है। ज़्यादातर छोटे खाते ऐसे ही डूबते हैं।",
   shareText:"किसी ट्रेडर को यह देखना चाहिए? कैलकुलेटर शेयर करें, अपने नंबर नहीं।",shareBtn:"WhatsApp पर शेयर करें",
   shareMsg:"कितने शेयर खरीदें कि एक गलत ट्रेड छोटा रहे? मुफ़्त में देखें:",
@@ -190,14 +190,14 @@ const T = {
   tabIdx:"ઇન્ડેક્સ ઓપ્શન",tabStk:"શેર / સ્ટોક",
   heroCash:"તમે ખરીદી શકો",heroFno:"તમે ટ્રેડ કરી શકો",sh1:"શેર",shN:"શેર",lot1:"લોટ",lotN:"લોટ",
   exitP:"ભાવ ₹{x} પર પહોંચે તો નીકળી જાઓ (દરેક શેર પર ₹{s} ઊલટું).",
-  safeP:"એક ખોટો ટ્રેડ = {loss}. તમે સતત લગભગ {k} ખોટા ટ્રેડ સહન કરી શકો.",
+  safeP:"એક ખોટો ટ્રેડ = દરેક શેર પર ₹{d} ઊલટું + ચાર્જ = {loss}. તમે સતત લગભગ {k} ખોટા ટ્રેડ સહન કરી શકો.",
   tooDear:"આ શેર તમારા પૈસા કરતાં મોંઘો છે",tooDearP:"{c}થી ₹{p}વાળો 1 શેર પણ ખરીદી શકાતો નથી. ઓછા ભાવવાળો શેર પસંદ કરો, અથવા પૈસા વધે ત્યાં સુધી રાહ જુઓ.",
   needLot:"લોટ સાઇઝ લખો",needLotP:"દરેક સ્ટોકની લોટ સાઇઝ અલગ હોય છે. બ્રોકર એપમાં કોન્ટ્રાક્ટના નામ પાસે જુઓ.",
   afford:"ઓપ્શન: ફક્ત ₹{p} સુધીના ભાવવાળા જ ખરીદો. ફ્યુચર્સમાં પ્રતિ લોટ લગભગ {m} માર્જિન લાગે છે{warn}.",noFut:" — આ તમારા પૈસા કરતાં વધુ છે, એટલે હમણાં ફ્યુચર્સ આ ખાતા માટે નથી",
   tTitle:"કઈ સાઇઝ ક્યારે ડૂબે છે?",cSize:"તમે કેટલું ખરીદો છો",cOne:"એક ખોટા ટ્રેડનું નુકસાન",cBlow:"પૈસા પૂરા થાય ત્યાં સુધી ખોટા ટ્રેડ",
   rSafe:"સુરક્ષિત સાઇઝ",rAll:"બધા પૈસા",rLev:"5× લીવરેજ (MIS)",rLots:"લોટ",
-  tNote:"લીલું ટકે છે. લાલ ઝડપથી ડૂબે છે. સતત ખોટા ટ્રેડ દરેક ટ્રેડર સાથે થાય છે.",
-  pTitle:"મહત્વના નંબર",pDay:"આટલું નુકસાન થાય તો દિવસ માટે રોકાઓ",dayN:"= 2 ખોટા ટ્રેડ",pChg:"દરેક ટ્રેડ પર ચાર્જ (ખરીદ + વેચાણ)",pRule:"આનાથી વધુ ક્યારેય ન ખરીદો",
+  tNote:"લીલું: દરેક ખોટા ટ્રેડમાં પૈસાના 1% કે ઓછું (સુરક્ષિત). પીળું: 1% થી 3%, સાવધાન. લાલ: 3% થી વધુ, ઝડપથી ડૂબે છે. સતત ખોટા ટ્રેડ દરેક ટ્રેડર સાથે થાય છે.",
+  pTitle:"મહત્વના નંબર",pDay:"આટલું નુકસાન થાય તો દિવસ માટે રોકાઓ",dayN:"= {n} ખોટા ટ્રેડ",dayN1:"= 1 ખોટો ટ્રેડ",dayN0:"1 ખોટા ટ્રેડથી ઓછું: એક્ઝિટ વધુ નજીક રાખો",chgN:"ઇન્ટ્રાડે · ડિલિવરીમાં વધુ (STT)",pChg:"દરેક ટ્રેડ પર ચાર્જ (ખરીદ + વેચાણ)",pRule:"તમારા પૈસાથી વધુ ક્યારેય ન ખરીદો",
   dNote:"લીવરેજ (MIS)થી તમે તમારા પૈસા કરતાં વધુ ખરીદી શકો. પણ તેનાથી દરેક નુકસાન પણ મોટું થાય છે. મોટાભાગનાં નાનાં ખાતાં આ રીતે જ ડૂબે છે.",
   shareText:"કોઈ ટ્રેડરે આ જોવું જોઈએ? કેલ્ક્યુલેટર શેર કરો, તમારા નંબર નહીં.",shareBtn:"WhatsApp પર શેર કરો",
   shareMsg:"કેટલા શેર ખરીદવા કે એક ખોટો ટ્રેડ નાનો રહે? મફતમાં જુઓ:",
@@ -226,12 +226,18 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const defStop = p => Math.max(0.05, Math.round(p * 0.01 * 20) / 20);
 
 function row(label, loss, cap){
-  const n = loss > 0 ? Math.floor(cap / loss) : 0;
-  const c = n >= 50 ? 'g' : n >= 20 ? 'a' : 'r';
+  const n = loss > 0 ? Math.floor(cap / loss) : 0, pct = cap > 0 ? loss / cap * 100 : 100;
+  const c = pct <= 1 ? 'g' : pct <= 3 ? 'a' : 'r';
   const col = c === 'g' ? 'var(--g)' : c === 'a' ? 'var(--a)' : 'var(--r)';
   return `<tr><td style="white-space:normal"><span class="dot" style="background:${col}"></span>${label}</td><td>${inr(loss)}</td><td class="${c}C"><b>${n}</b></td></tr>`;
 }
 
+function band(loss, cap){ const pct = cap > 0 ? loss / cap * 100 : 100; return pct <= 1 ? '' : pct <= 3 ? 'a' : 'r'; }
+function dayStop(t, cap, loss){
+  const d = Math.max(cap * 0.02, Math.min(loss, cap / 20)), n = Math.floor(d / loss + 1e-9);
+  $('dayRs').textContent = inr(d);
+  $('dayN').textContent = n >= 2 ? fill(t.dayN, {n: n}) : n === 1 ? t.dayN1 : t.dayN0;
+}
 function plan(t, price, s, units, R, C){
   // units = shares or lots held; R = loss per unit at the red exit; C = charges per unit (buy + sell)
   const sg = dir === 'buy' ? 1 : -1;
@@ -259,7 +265,7 @@ function calc(){
   $('guides').href = lang + '/index.html'; $('howL').href = lang + '/how-safelot-calculates.html';
   $('tabIdx').href = './?lang=' + lang;
   $('howText').textContent = t.howText;
-  $('dayRs').textContent = inr(cap * 0.02); $('dayN').textContent = t.dayN;
+  $('dayRs').textContent = inr(cap * 0.02); $('dayN').textContent = ''; $('chgN').textContent = '';
   if (!(cap > 0 && price > 0)) return;
   const showAll = on => { $('blowCard').style.display = on ? '' : 'none'; $('planCard').style.display = on ? '' : 'none'; };
 
@@ -277,9 +283,10 @@ function calc(){
     }
     $('safe').style.fontSize = '';
     const nn = Math.max(1, n), loss = nn * perSh, k = Math.floor(cap / loss);
-    $('hero').className = 'hero res ' + (k >= 50 ? '' : k >= 20 ? 'a' : 'r');
+    $('hero').className = 'hero res ' + band(loss, cap);
     $('safe').textContent = nn.toLocaleString('en-IN') + ' ' + (nn === 1 ? t.sh1 : t.shN);
-    $('safeP').textContent = fill(t.safeP, {loss: inr(loss), k: k});
+    $('safeP').textContent = fill(t.safeP, {d: num(s), loss: inr(loss), k: k});
+    $('chgN').textContent = t.chgN; dayStop(t, cap, loss);
     plan(t, price, s, nn, s, price * CHG_RATE);
     const nLev = Math.floor(cap * LEV / price);
     $('rows').innerHTML = row(`${t.rSafe}: ${nn.toLocaleString('en-IN')} ${nn === 1 ? t.sh1 : t.shN}`, loss, cap)
@@ -297,9 +304,10 @@ function calc(){
     $('safe').style.fontSize = '';
     const per = s * lot + FNO_CHG, safe = Math.max(1, Math.floor(cap * 0.01 / per));
     const loss = safe * per, k = Math.floor(cap / loss);
-    $('hero').className = 'hero res ' + (k >= 50 ? '' : k >= 20 ? 'a' : 'r');
+    $('hero').className = 'hero res ' + band(loss, cap);
     $('safe').textContent = safe + ' ' + (safe === 1 ? t.lot1 : t.lotN);
-    $('safeP').textContent = fill(t.safeP, {loss: inr(loss), k: k});
+    $('safeP').textContent = fill(t.safeP, {d: num(s), loss: inr(loss), k: k});
+    dayStop(t, cap, loss);
     plan(t, price, s, safe, s * lot, FNO_CHG);
     $('chg').textContent = inr(FNO_CHG) + ' / ' + t.lot1;
     const margin = price * lot * 0.2, aff = Math.floor(cap / (safe * lot));
