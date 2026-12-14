@@ -2,35 +2,293 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="sloR1-itqeNS8ADu-MA32e74DvGpppMmxjr-gRGngBA" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SafeLot guides</title>
-<meta name="description" content="Plain answers to the questions new traders ask first. Every guide ends with your own number.">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<style>:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#1d2321,#e9eeea);--mute:light-dark(#5f6b66,#9fb0a8);--line:light-dark(#dfe4e0,#2c3530);--g:#1f7a4d}
-*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:720px;margin:0 auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
-.brand{font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none}nav a{color:var(--ink);margin-left:12px;font-size:.95rem}
-.langs a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-left:6px;color:var(--ink);text-decoration:none;font-size:.9rem}.langs a.on{background:var(--ink);color:var(--bg)}
-h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15;margin:8px 0 12px}.lead{font-size:1.1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
-table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.82rem;color:var(--mute);font-weight:600}
-td.n{text-align:right;white-space:nowrap;font-weight:700}ul{padding-left:20px}li{margin:6px 0}
-.cta{display:block;background:var(--g);color:#fff;text-decoration:none;border-radius:14px;padding:18px;margin:20px 0;text-align:center}.cta b{font-size:1.2rem;display:block}
-.more a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}footer{font-size:.8rem;color:var(--mute);margin:20px 0 40px}.src a{color:var(--mute)}</style>
+<title>SafeLot: How many lots fit your money</title>
+<meta name="claude:search" content="A one-input lot size calculator for futures and options traders. Type the money in your trading account and see how many lots are safe per trade, and how many bad trades each lot size survives before the account is gone. Traffic-light table, English, Hindi and Gujarati, like a simple position-size or survival calculator.">
+<meta name="description" content="Type your trading account money. See how many lots are safe, and when each size blows up. Free. English, Hindi, Gujarati.">
+<style>
+  :root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#1d2321,#e9eeea);--mute:light-dark(#5f6b66,#9fb0a8);--line:light-dark(#dfe4e0,#2c3530);--g:#1f7a4d;--a:#a86a00;--r:#b3261e}
+  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:640px;margin:0 auto;padding:16px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+  .brand{font-weight:800;font-size:1.35rem}
+  .lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.9rem;min-height:40px}
+  .proud{background:transparent;color:var(--g);border:2px solid var(--g);margin-top:10px}
+  .share[hidden]{display:none}
+  .tabs{display:flex;gap:8px;margin:0 0 12px}.tabs a{flex:1;text-align:center;padding:12px 8px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;background:var(--card)}.tabs a.on{border-color:var(--g);background:var(--g);color:#fff}
+  #afford{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.35)}
+  body.empty .res, body.empty #proud{display:none!important}
+  .lang button.on{background:var(--ink);color:var(--bg)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  label.q{display:block;font-size:1.1rem;font-weight:700;margin-bottom:8px}
+  .money{display:flex;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:0 12px;background:var(--card)}
+  .money span{font-size:1.6rem;font-weight:700}
+  .money input{border:0;outline:0;background:transparent;color:var(--ink);font-size:1.8rem;font-weight:700;width:100%;padding:10px 8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px;font-size:.95rem}
+  .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .hero{border-radius:14px;padding:18px;color:#fff;margin-bottom:14px;background:var(--g)}
+  .hero.r{background:var(--r)}.hero.a{background:var(--a)}
+  .hero .l{font-size:1rem;opacity:.95}
+  .hero .v{font-size:clamp(2.4rem,9vw,3.4rem);font-weight:800;line-height:1.05;margin:4px 0}
+  .hero p{margin:6px 0 0}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:.8rem;color:var(--mute);font-weight:600;white-space:normal}
+  td .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+  .gC{color:var(--g)}.aC{color:var(--a)}.rC{color:var(--r)}
+  h3{margin:0 0 6px;font-size:1.05rem}
+  .pt td:first-child{white-space:normal;padding-right:12px}
+  .pt td .mute{white-space:normal}
+  tr.here td{font-weight:800;background:light-dark(#eef6f1,#1e2c25)}
+  .mute{color:var(--mute);font-size:.85rem}
+  .big2{font-size:1.5rem;font-weight:800}
+  details{margin-top:4px}
+  summary{cursor:pointer;color:var(--mute);font-size:.9rem;padding:6px 0}
+  details input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:var(--card);color:var(--ink);margin:4px 0 10px}
+  .share{display:inline-block;background:var(--g);color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:700}
+  footer{font-size:.78rem;color:var(--mute);margin:16px 0 30px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-<!--sl-head--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="theme-color" content="#1f7a4d"><!--/sl-head-->
+<!--sl-head--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1f7a4d"><!--/sl-head-->
 </head>
 <body>
 <div class="wrap">
-<header><a class="brand" href="../index.html?lang=en">SafeLot</a><nav><a href="../index.html?lang=en">Calculator</a></nav><div class="langs"><a href="../en/index.html" class="on" hreflang="en">English</a><a href="../hi/index.html" class="" hreflang="hi">हिंदी</a><a href="../gu/index.html" class="" hreflang="gu">ગુજરાતી</a></div></header>
-<h1>SafeLot guides</h1>
-<p class="lead">Plain answers to the questions new traders ask first. Every guide ends with your own number.</p>
-<div class="more"><a href="how-much-money-to-start.html"><b>How much money do you need to start option trading?</b><br><span style="color:var(--mute);font-size:.9rem">Honest answer in rupees and points: how many bad trades your money survives on 1 lot of NIFTY options.</span></a><a href="recover-a-loss.html"><b>How to recover a trading loss</b><br><span style="color:var(--mute);font-size:.9rem">Why winning back a loss takes more points than you think, and why adding lots makes it worse.</span></a><a href="option-trading-step-1.html"><b>Option trading for beginners: step 1 is your size</b><br><span style="color:var(--mute);font-size:.9rem">Before any strategy, know three numbers: your safe lots, your daily stop in points, and your next step.</span></a><a href="why-traders-lose.html"><b>Why 9 in 10 F&amp;O traders lose money</b><br><span style="color:var(--mute);font-size:.9rem">SEBI&#x27;s own numbers on F&amp;O losses, and the one thing that decides survival: bet size.</span></a><a href="how-safelot-calculates.html"><b>How SafeLot calculates</b></a></div>
-<div class="more"><h2 style="font-size:1.1rem">Lots for your money</h2><a href="lots-for-10000.html">How many lots can I trade with ₹10,000?</a><a href="lots-for-25000.html">How many lots can I trade with ₹25,000?</a><a href="lots-for-50000.html">How many lots can I trade with ₹50,000?</a><a href="lots-for-100000.html">How many lots can I trade with ₹1,00,000?</a><a href="lots-for-200000.html">How many lots can I trade with ₹2,00,000?</a><a href="lots-for-300000.html">How many lots can I trade with ₹3,00,000?</a><a href="lots-for-500000.html">How many lots can I trade with ₹5,00,000?</a><a href="lots-for-1000000.html">How many lots can I trade with ₹10,00,000?</a></div>
-<a class="cta" href="../index.html?lang=en"><b>Check your own number →</b>Type the money in your trading account. 10 seconds, free.</a>
+  <header>
+    <div class="brand">SafeLot</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" class="on">English</button>
+      <button data-lang="hi">हिंदी</button>
+      <button data-lang="gu">ગુજરાતી</button>
+    </div>
+  </header>
 
-<!--sl-share--><a href="https://wa.me/?text=Check%20how%20many%20lots%20your%20money%20can%20safely%20trade.%20Free%3A%20https%3A//safelotindia.github.io/safelot-site/en/index.html" target="_blank" rel="noopener" style="display:block;text-align:center;border:2px solid #1f7a4d;color:#1f7a4d;border-radius:14px;padding:14px;margin:18px 0;font-weight:800;text-decoration:none">Send to a trader friend on WhatsApp</a><!--/sl-share-->
-<footer><p>Education only. SafeLot does not recommend any stock, option or trade. Numbers use NIFTY: lot size 65, a 30-point bad trade and about ₹65 charges per lot. Lot sizes change; check your broker app. Derivatives trading carries high risk.</p><p>SafeLot · Follow any strategy. We keep you alive.</p><!--sl-copy--><p style="font-size:.78rem">© 2026 SafeLot. All rights reserved. Free to use; copying for commercial use is not allowed (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">licence</a>).</p><!--/sl-copy--></footer>
+  <nav class="tabs"><a class="on" href="./" data-t="tabIdx">Index options</a><a id="tabStk" href="stocks.html" data-t="tabStk">Shares / Stocks</a></nav>
+  <div class="card">
+    <label class="q" for="capital" data-t="q">How much money is in your trading account?</label>
+    <div class="money"><span>₹</span><input id="capital" type="number" inputmode="numeric" min="0" step="1000" value="100000" aria-label="Trading account money"></div>
+    <div class="chips" id="chips">
+      <button data-lot="65" class="on">NIFTY</button>
+      <button data-lot="30">BANKNIFTY</button>
+      <button data-lot="20">SENSEX</button>
+    </div>
+  </div>
+
+  <div class="hero res" id="hero">
+    <div class="l" data-t="safeL">You can trade</div>
+    <div class="v" id="safe"></div>
+    <p id="safeP"></p>
+    <p id="afford"></p>
+  </div>
+
+  <div class="card res" id="planCard">
+    <h3 data-t="plTitle">Your trade plan: exits first, then entry</h3>
+    <label class="mute" for="entry" data-t="plQ">Price of the option you want to buy (₹)</label>
+    <div class="money" style="border-width:1px"><span style="font-size:1.2rem">₹</span><input id="entry" type="number" inputmode="decimal" min="0" step="0.05" style="font-size:1.3rem" aria-label="Option price"></div>
+    <p class="mute" id="plHint" data-t="plHint" style="margin:8px 0 0">Type the price. SafeLot shows where to get out, before you get in.</p>
+    <div id="plOut" hidden>
+      <table class="pt"><tbody>
+        <tr><td><span class="dot" style="background:var(--r)"></span><span data-t="plWrong">Exit if wrong</span></td><td><b id="plW" class="rC"></b><div class="mute" id="plWn"></div></td></tr>
+        <tr><td><span class="dot" style="background:var(--g)"></span><span data-t="plRight">Exit if right</span></td><td><b id="plR" class="gC"></b><div class="mute" id="plRn"></div></td></tr>
+        <tr><td><span class="dot" style="background:var(--a)"></span><span data-t="plTimeL">Exit by time</span></td><td><b data-t="plTime">3:15 pm</b><div class="mute" data-t="plTimeN">close intraday trades</div></td></tr>
+        <tr><td><span class="dot" style="background:var(--ink)"></span><span data-t="pDay">Stop for the day after losing</span></td><td><b id="plDay"></b><div class="mute" id="plDayN"></div></td></tr>
+      </tbody></table>
+      <p id="plWin" style="margin:10px 0 4px;font-weight:700"></p>
+      <p id="plCash" class="rC" style="margin:0 0 4px;font-weight:700"></p>
+      <p class="mute" data-t="plRule" style="margin:0">Write these 4 exits down before you click Buy. Never move the red exit further away.</p>
+    <p class="mute" data-t="plFill" style="margin:6px 0 0">Fast markets can fill worse than your exit, so a real loss can be a little bigger.</p>
+    </div>
+  </div>
+
+  <div class="card res" id="survCard">
+    <h3 data-t="survTitle">Survive longer</h3>
+    <p id="survText" style="margin:0 0 8px"></p>
+    <p class="mute" id="nextLot" style="margin:0"></p>
+  </div>
+
+  <div class="card res">
+    <h3 data-t="gTitle">Your growth ladder</h3>
+    <table>
+      <thead><tr><th data-t="gMoney">When your money reaches</th><th data-t="gLots">Lots</th><th data-t="gSurv">Bad trades you survive</th></tr></thead>
+      <tbody id="ladder"></tbody>
+    </table>
+    <p style="margin:10px 0 4px" data-t="gRule">Same rule at every level: about 100 bad trades of room. Money grows, lots grow.</p>
+    <p class="mute" style="margin:0 0 4px" data-t="gDown">If your money falls, go back down a step. Never add lots to win back a loss.</p>
+    <p class="mute" style="margin:0" id="gProfit"></p>
+  </div>
+
+  <div class="card res">
+    <h3 data-t="tTitle">When does each size blow up?</h3>
+    <table>
+      <thead><tr><th data-t="cLots">Lots per trade</th><th data-t="cOne">One bad trade takes</th><th data-t="cBlow">Bad trades until money is gone</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="mute" data-t="tNote">Green survives. Red blows up fast. Bad trades in a row happen to every trader.</p>
+  </div>
+
+  <div class="card res">
+    <h3 data-t="pTitle">Points that matter</h3>
+    <table class="pt"><tbody>
+      <tr><td data-t="pDay">Stop for the day after losing</td><td><b id="dayPts"></b><div class="mute" id="dayRs"></div></td></tr>
+      <tr><td data-t="pChg">Charges eat on every trade</td><td><b id="chgPts"></b></td></tr>
+      <tr><td data-t="pRec">To win back one bad trade you need</td><td><b id="recPts"></b></td></tr>
+    </tbody></table>
+    <p class="mute" data-t="dNote">Many professional traders stop for the day at this point and come back tomorrow.</p>
+  </div>
+
+  <div class="card">
+    <p data-t="shareText">Know a trader who should check this? Share the calculator, not your numbers.</p>
+    <a id="share" class="share" target="_blank" rel="noopener" data-t="shareBtn">Share on WhatsApp</a>
+    <a id="proud" class="share proud" target="_blank" rel="noopener" data-t="proudBtn" hidden>Share my safe score</a>
+    <details>
+      <summary data-t="how">How is this calculated? (change if you want)</summary>
+      <p class="mute" id="howText"></p>
+      <label class="mute" for="pts" data-t="ptsL">Stop loss on one trade (points of option price)</label>
+      <input id="pts" type="number" inputmode="numeric" min="1" step="1" value="30">
+      <label class="mute" for="lot" data-t="lotL">Lot size (check your broker app, it changes)</label>
+      <input id="lot" type="number" inputmode="numeric" min="1" value="65">
+    </details>
+  </div>
+
+  <footer>
+    <p data-t="disc">Educational calculator only. It does not recommend any stock, option or trade, and uses only the money you enter. Nothing you type leaves your phone or computer. Trading in derivatives carries high risk.</p>
+    <p data-t="sebi">SEBI's study found that about 9 in 10 individual F&amp;O traders lost money in FY26.</p>
+    <p><a href="" id="guides" data-t="guidesL">Guides: plain answers for new traders</a></p>
+    <p><a href="" id="howL" data-t="howL">How SafeLot calculates</a> · <a href="global.html" data-t="gloL">Other markets, worldwide →</a></p>
+    <p>SafeLot · <span data-t="made">Made by a trader, for traders.</span> · Open source</p>
+  <!--sl-copy--><p style="font-size:.78rem">© 2026 SafeLot. All rights reserved. Free to use; copying for commercial use is not allowed (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">licence</a>).</p><!--/sl-copy--></footer>
 </div>
+
+<script>
+{
+const T = {
+ en:{q:"How much money is in your trading account?",safeL:"You can trade",lot1:"lot",lotN:"lots",safeP:"One bad trade = {pts} points = {loss}. You survive about {k} bad trades in a row.",survTitle:"Survive longer",survText:"Exit by {y} points and you survive 20 bad trades in a row (each loss {b}).",tiny:"With this money, even a few points of loss on 1 lot is a big hit. Exit as early as you can, and grow the account before trading bigger.",nextLot:"Add one more lot only when your money reaches {z}.",tTitle:"When does each size blow up?",cLots:"Lots per trade",cOne:"One bad trade takes",cBlow:"Bad trades until money is gone",tNote:"Green survives. Red blows up fast. Bad trades in a row happen to every trader.",dTitle:"Stop for the day when you have lost",dNote:"Many professional traders stop for the day at this point and come back tomorrow.",shareText:"Know a trader who should check this? Share the calculator, not your numbers.",shareBtn:"Share on WhatsApp",how:"How is this calculated? (change if you want)",howText:"One normal bad trade on 1 lot is taken as ₹{p}: stop points × lot size + about ₹65 charges. Lots shown give you room for about 100 bad trades, and never less than 1 lot. Change the stop below if your trades are different.",ptsL:"Stop loss on one trade (points of option price)",lotL:"Lot size (check your broker app, it changes)",disc:"Educational calculator only. It does not recommend any stock, option or trade, and uses only the money you enter. Nothing you type leaves your phone or computer. Trading in derivatives carries high risk.",sebi:"SEBI's study found that about 9 in 10 individual F&O traders lost money in FY26.",made:"Made by a trader, for traders.",shareMsg:"Check how long your trading money survives. Free:",gTitle:"Your growth ladder",gMoney:"When your money reaches",gLots:"Lots",gSurv:"Bad trades you survive",gHere:"You are here",gRule:"Same rule at every level: about 100 bad trades of room. Money grows, lots grow.",gDown:"If your money falls, go back down a step. Never add lots to win back a loss.",pTitle:"Points that matter",pDay:"Stop for the day after losing",pChg:"Charges eat on every trade",pRec:"To win back one bad trade you need",ptsW:"points",ptW:"point",onLots:"on {l}",gProfitT:"Each time you make {g} profit, take part of it out of the trading account. Growth you keep is growth that survives.",proudBtn:"Share my safe score 🛡️",proudMsg:"I trade safe: my money has room for about {k} bad trades in a row 🛡️ Check yours free:",guidesL:"Guides: plain answers for new traders",tabIdx:"Index options",tabStk:"Shares / Stocks",afford:"Buy only options priced up to ₹{p}. That is all your money can pay for {l}."},
+ hi:{q:"आपके ट्रेडिंग खाते में कितना पैसा है?",safeL:"आप ट्रेड कर सकते हैं",lot1:"लॉट",lotN:"लॉट",safeP:"एक खराब ट्रेड = {pts} पॉइंट = {loss}। आप लगातार लगभग {k} खराब ट्रेड झेल सकते हैं।",survTitle:"ज़्यादा समय टिकें",survText:"{y} पॉइंट पर निकल जाएं, तो आप लगातार 20 खराब ट्रेड झेल सकते हैं (हर नुकसान {b})।",tiny:"इतने पैसे में 1 लॉट पर कुछ पॉइंट का नुकसान भी भारी है। जितनी जल्दी हो सके निकलें, और बड़ा ट्रेड करने से पहले खाता बढ़ाएं।",nextLot:"एक और लॉट तभी जोड़ें जब आपका पैसा {z} तक पहुंचे।",tTitle:"कौन सा साइज़ कब खाता खत्म करता है?",cLots:"लॉट प्रति ट्रेड",cOne:"एक खराब ट्रेड का नुकसान",cBlow:"कितने खराब ट्रेड में पैसा खत्म",tNote:"हरा टिकता है। लाल जल्दी खत्म करता है। लगातार खराब ट्रेड हर ट्रेडर के साथ होते हैं।",dTitle:"इतना नुकसान होने पर दिन के लिए रुकें",dNote:"कई प्रोफेशनल ट्रेडर यहीं दिन के लिए रुकते हैं और कल वापस आते हैं।",shareText:"किसी ट्रेडर को यह देखना चाहिए? कैलकुलेटर शेयर करें, अपने नंबर नहीं।",shareBtn:"WhatsApp पर शेयर करें",how:"यह कैसे निकाला गया? (चाहें तो बदलें)",howText:"1 लॉट का सामान्य खराब ट्रेड ₹{p} माना गया है: स्टॉप पॉइंट × लॉट साइज़ + लगभग ₹65 चार्ज। दिखाए गए लॉट में लगभग 100 खराब ट्रेड की गुंजाइश रहती है, और कभी 1 लॉट से कम नहीं। आपके ट्रेड अलग हों तो नीचे स्टॉप बदलें।",ptsL:"एक ट्रेड का स्टॉप लॉस (ऑप्शन भाव के पॉइंट)",lotL:"लॉट साइज़ (ब्रोकर ऐप में देखें, यह बदलता है)",disc:"यह केवल शैक्षिक कैलकुलेटर है। यह किसी शेयर, ऑप्शन या ट्रेड की सलाह नहीं देता, और सिर्फ़ आपके डाले गए पैसे का उपयोग करता है। आप जो लिखते हैं वह आपके फ़ोन या कंप्यूटर से बाहर नहीं जाता। डेरिवेटिव्स में ट्रेडिंग में बहुत जोखिम है।",sebi:"SEBI के अध्ययन के अनुसार FY26 में लगभग 10 में से 9 व्यक्तिगत F&O ट्रेडरों को नुकसान हुआ।",made:"एक ट्रेडर द्वारा, ट्रेडरों के लिए।",shareMsg:"देखें आपका ट्रेडिंग पैसा कितने समय टिकता है। मुफ़्त:",gTitle:"आपकी ग्रोथ सीढ़ी",gMoney:"जब आपका पैसा पहुंचे",gLots:"लॉट",gSurv:"कितने खराब ट्रेड झेल सकते हैं",gHere:"आप यहां हैं",gRule:"हर स्तर पर एक ही नियम: लगभग 100 खराब ट्रेड की गुंजाइश। पैसा बढ़े, लॉट बढ़ें।",gDown:"अगर पैसा घटे, तो एक सीढ़ी नीचे आ जाएं। नुकसान वापस पाने के लिए कभी लॉट न बढ़ाएं।",pTitle:"काम के पॉइंट",pDay:"इतना नुकसान होने पर दिन के लिए रुकें",pChg:"हर ट्रेड पर चार्ज खा जाते हैं",pRec:"एक खराब ट्रेड वापस पाने के लिए चाहिए",ptsW:"पॉइंट",ptW:"पॉइंट",onLots:"{l} पर",gProfitT:"जब भी {g} मुनाफ़ा हो, उसका कुछ हिस्सा ट्रेडिंग खाते से निकाल लें। जो बढ़त आप बचाते हैं, वही टिकती है।",proudBtn:"मेरा सेफ़ स्कोर शेयर करें 🛡️",proudMsg:"मैं सुरक्षित ट्रेड करता हूँ: मेरा पैसा लगातार लगभग {k} खराब ट्रेड झेल सकता है 🛡️ अपना मुफ़्त में देखें:",guidesL:"गाइड: नए ट्रेडरों के लिए सीधे जवाब",tabIdx:"इंडेक्स ऑप्शन",tabStk:"शेयर / स्टॉक",afford:"सिर्फ़ ₹{p} तक के भाव वाले ऑप्शन ही खरीदें। {l} के लिए आपका पैसा इतना ही है।"},
+ gu:{q:"તમારા ટ્રેડિંગ ખાતામાં કેટલા પૈસા છે?",safeL:"તમે ટ્રેડ કરી શકો",lot1:"લોટ",lotN:"લોટ",safeP:"એક ખરાબ ટ્રેડ = {pts} પોઇન્ટ = {loss}. તમે સતત લગભગ {k} ખરાબ ટ્રેડ સહન કરી શકો.",survTitle:"વધુ સમય ટકો",survText:"{y} પોઇન્ટ પર નીકળી જાઓ, તો તમે સતત 20 ખરાબ ટ્રેડ સહન કરી શકો (દરેક નુકસાન {b}).",tiny:"આટલા પૈસામાં 1 લોટ પર થોડા પોઇન્ટનું નુકસાન પણ ભારે છે. શક્ય તેટલા વહેલા નીકળો, અને મોટું ટ્રેડ કરતાં પહેલાં ખાતું વધારો.",nextLot:"એક વધુ લોટ ત્યારે જ ઉમેરો જ્યારે તમારા પૈસા {z} સુધી પહોંચે.",tTitle:"કઈ સાઇઝ ક્યારે ખાતું ખતમ કરે?",cLots:"લોટ પ્રતિ ટ્રેડ",cOne:"એક ખરાબ ટ્રેડનું નુકસાન",cBlow:"કેટલા ખરાબ ટ્રેડમાં પૈસા ખતમ",tNote:"લીલું ટકે છે. લાલ જલ્દી ખતમ કરે છે. સતત ખરાબ ટ્રેડ દરેક ટ્રેડર સાથે થાય છે.",dTitle:"આટલું નુકસાન થાય તો દિવસ માટે રોકાઓ",dNote:"ઘણા પ્રોફેશનલ ટ્રેડર અહીં દિવસ માટે રોકાય છે અને કાલે પાછા આવે છે.",shareText:"કોઈ ટ્રેડરે આ જોવું જોઈએ? કેલ્ક્યુલેટર શેર કરો, તમારા નંબર નહીં.",shareBtn:"WhatsApp પર શેર કરો",how:"આ કેવી રીતે ગણ્યું? (ઇચ્છો તો બદલો)",howText:"1 લોટનો સામાન્ય ખરાબ ટ્રેડ ₹{p} ગણ્યો છે: સ્ટોપ પોઇન્ટ × લોટ સાઇઝ + લગભગ ₹65 ચાર્જ. બતાવેલા લોટમાં લગભગ 100 ખરાબ ટ્રેડની જગ્યા રહે છે, અને ક્યારેય 1 લોટથી ઓછા નહીં. તમારા ટ્રેડ અલગ હોય તો નીચે સ્ટોપ બદલો.",ptsL:"એક ટ્રેડનો સ્ટોપ લોસ (ઓપ્શન ભાવના પોઇન્ટ)",lotL:"લોટ સાઇઝ (બ્રોકર એપમાં જુઓ, તે બદલાય છે)",disc:"આ ફક્ત શૈક્ષણિક કેલ્ક્યુલેટર છે. તે કોઈ શેર, ઓપ્શન કે ટ્રેડની સલાહ આપતું નથી, અને ફક્ત તમે લખેલા પૈસાનો ઉપયોગ કરે છે. તમે જે લખો છો તે તમારા ફોન કે કમ્પ્યુટરની બહાર જતું નથી. ડેરિવેટિવ્સમાં ટ્રેડિંગમાં ઘણું જોખમ છે.",sebi:"SEBIના અભ્યાસ મુજબ FY26માં લગભગ 10માંથી 9 વ્યક્તિગત F&O ટ્રેડરોને નુકસાન થયું.",made:"એક ટ્રેડર દ્વારા, ટ્રેડરો માટે.",shareMsg:"જુઓ તમારા ટ્રેડિંગ પૈસા કેટલો સમય ટકે છે. મફત:",gTitle:"તમારી ગ્રોથ સીડી",gMoney:"જ્યારે તમારા પૈસા પહોંચે",gLots:"લોટ",gSurv:"કેટલા ખરાબ ટ્રેડ સહન કરી શકો",gHere:"તમે અહીં છો",gRule:"દરેક સ્તરે એક જ નિયમ: લગભગ 100 ખરાબ ટ્રેડની જગ્યા. પૈસા વધે, લોટ વધે.",gDown:"જો પૈસા ઘટે, તો એક પગથિયું નીચે આવો. નુકસાન પાછું મેળવવા ક્યારેય લોટ ન વધારો.",pTitle:"કામના પોઇન્ટ",pDay:"આટલું નુકસાન થાય તો દિવસ માટે રોકાઓ",pChg:"દરેક ટ્રેડ પર ચાર્જ ખાઈ જાય છે",pRec:"એક ખરાબ ટ્રેડ પાછો મેળવવા જોઈએ",ptsW:"પોઇન્ટ",ptW:"પોઇન્ટ",onLots:"{l} પર",gProfitT:"જ્યારે પણ {g} નફો થાય, તેનો થોડો ભાગ ટ્રેડિંગ ખાતામાંથી કાઢી લો. જે વૃદ્ધિ તમે બચાવો છો, તે જ ટકે છે.",proudBtn:"મારો સેફ સ્કોર શેર કરો 🛡️",proudMsg:"હું સુરક્ષિત ટ્રેડ કરું છું: મારા પૈસા સતત લગભગ {k} ખરાબ ટ્રેડ સહન કરી શકે છે 🛡️ તમારો મફત જુઓ:",guidesL:"ગાઇડ: નવા ટ્રેડરો માટે સીધા જવાબ",tabIdx:"ઇન્ડેક્સ ઓપ્શન",tabStk:"શેર / સ્ટોક",afford:"ફક્ત ₹{p} સુધીના ભાવવાળા ઓપ્શન જ ખરીદો. {l} માટે તમારા પૈસા આટલા જ છે."}
+};
+Object.assign(T.en,{howL:'How SafeLot calculates',gloL:'Other markets, worldwide →',plFill:'Fast markets can fill worse than your exit, so a real loss can be a little bigger.'});
+Object.assign(T.hi,{howL:'SafeLot कैसे गणना करता है',gloL:'दूसरे बाज़ार, दुनिया भर →',plFill:'तेज़ बाज़ार में ऑर्डर एग्ज़िट से खराब भाव पर भर सकता है, इसलिए असली नुकसान थोड़ा ज़्यादा हो सकता है।'});
+Object.assign(T.gu,{howL:'SafeLot કેવી રીતે ગણતરી કરે છે',gloL:'બીજા બજાર, દુનિયાભરમાં →',plFill:'ઝડપી બજારમાં ઓર્ડર એક્ઝિટથી ખરાબ ભાવે ભરાઈ શકે, એટલે સાચું નુકસાન થોડું વધુ થઈ શકે.'});
+Object.assign(T.en,{plTitle:"Your trade plan: exits first, then entry",plQ:"Price of the option you want to buy (₹)",plHint:"Type the price. SafeLot shows where to get out, before you get in.",plWrong:"Exit if wrong",plRight:"Exit if right",plTimeL:"Exit by time",plTime:"3:15 pm",plTimeN:"close intraday trades",plWn:"{d} points down · loss {loss} on {l}",plZero:"the whole price can go to zero · loss {loss} on {l}",plRn:"{d} points up · profit {gain} on {l}",plWin:"Right in just {w} of 10 such trades = you don't lose money (after charges).",plWinX:"Charges eat this whole move. Skip this trade.",plCash:"Your money can't pay for this: {l} at ₹{p} costs {c}.",plRule:"Write these 4 exits down before you click Buy. Never move the red exit further away."});
+Object.assign(T.hi,{plTitle:"आपका ट्रेड प्लान: पहले एग्ज़िट, फिर एंट्री",plQ:"जो ऑप्शन खरीदना है उसका भाव (₹)",plHint:"भाव लिखें। SafeLot अंदर जाने से पहले बताएगा कि बाहर कहाँ निकलना है।",plWrong:"गलत हुए तो निकलें",plRight:"सही हुए तो निकलें",plTimeL:"समय पर निकलें",plTime:"3:15 PM",plTimeN:"इंट्राडे ट्रेड बंद करें",plWn:"{d} पॉइंट नीचे · नुकसान {loss} ({l} पर)",plZero:"पूरा भाव डूब सकता है · नुकसान {loss} ({l} पर)",plRn:"{d} पॉइंट ऊपर · मुनाफ़ा {gain} ({l} पर)",plWin:"ऐसे 10 में से सिर्फ़ {w} ट्रेड सही हों = पैसा नहीं घटेगा (चार्ज के बाद)।",plWinX:"चार्ज ही इस पूरी चाल को खा जाते हैं। ऐसा ट्रेड छोड़ दें।",plCash:"आपका पैसा इसके लिए काफ़ी नहीं: {l} ₹{p} पर = {c}।",plRule:"Buy दबाने से पहले ये 4 एग्ज़िट लिख लें। लाल एग्ज़िट को कभी और दूर न खिसकाएं।"});
+Object.assign(T.gu,{plTitle:"તમારો ટ્રેડ પ્લાન: પહેલાં એક્ઝિટ, પછી એન્ટ્રી",plQ:"જે ઓપ્શન ખરીદવો છે તેનો ભાવ (₹)",plHint:"ભાવ લખો. SafeLot અંદર જતાં પહેલાં બતાવશે કે બહાર ક્યાં નીકળવું.",plWrong:"ખોટા પડો તો નીકળો",plRight:"સાચા પડો તો નીકળો",plTimeL:"સમયે નીકળો",plTime:"3:15 PM",plTimeN:"ઇન્ટ્રાડે ટ્રેડ બંધ કરો",plWn:"{d} પોઇન્ટ નીચે · નુકસાન {loss} ({l} પર)",plZero:"આખો ભાવ ડૂબી શકે · નુકસાન {loss} ({l} પર)",plRn:"{d} પોઇન્ટ ઉપર · નફો {gain} ({l} પર)",plWin:"આવા 10માંથી ફક્ત {w} ટ્રેડ સાચા પડે = પૈસા નહીં ઘટે (ચાર્જ પછી).",plWinX:"ચાર્જ જ આ આખી ચાલ ખાઈ જાય છે. આવો ટ્રેડ છોડી દો.",plCash:"તમારા પૈસા આ માટે પૂરતા નથી: {l} ₹{p} પર = {c}.",plRule:"Buy દબાવતાં પહેલાં આ 4 એક્ઝિટ લખી લો. લાલ એક્ઝિટને ક્યારેય વધુ દૂર ન ખસેડો."});
+// One bad trade on 1 lot = stop points × lot size + charges. NIFTY: 30 × 65 + 65 = ₹2,015.
+const PTS = {65:30, 30:60, 20:95};   // typical bad-trade stop in option-price points per index
+const CHG = 65;                          // brokerage + STT + taxes per lot, buy + sell (approx.)
+let lang = 'en', ptsTouched = false;
+try { const q = new URLSearchParams(location.search).get('lang'), nl = (navigator.language || '').slice(0, 2);
+  if (['en','hi','gu'].includes(q)) lang = q; else if (['hi','gu'].includes(nl)) lang = nl; } catch (e) {}
+const $ = id => document.getElementById(id);
+const v = id => { const x = parseFloat($(id).value); return isFinite(x) ? x : 0; };
+const inr = x => '₹' + Math.round(Math.max(0, x)).toLocaleString('en-IN');
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+function calc(){
+  const t = T[lang];
+  const cap = Math.max(0, v('capital'));
+  document.body.classList.toggle('empty', !(cap > 0));
+  const per = Math.max(1, v('pts')) * Math.max(1, v('lot')) + CHG;
+  const lotSz = Math.max(1, v('lot'));
+  const safe = Math.max(1, Math.floor(cap * 0.01 / per));
+  const loss = safe * per, pctN = cap > 0 ? loss / cap * 100 : 100;
+  const k = loss > 0 ? Math.floor(cap / loss) : 0;
+  $('hero').className = 'hero res ' + (k >= 50 ? '' : k >= 20 ? 'a' : 'r');
+  $('safe').textContent = safe + ' ' + (safe === 1 ? t.lot1 : t.lotN);
+  const ptsNow = Math.max(1, v('pts'));
+  $('safeP').textContent = fill(t.safeP, {pts: ptsNow, loss: inr(loss), k: k});
+  const budget = cap / 20, y = Math.floor((budget - CHG) / lotSz);
+  const curPts = Math.max(1, v('pts'));
+  $('survCard').style.display = '';
+  const showTip = k < 50 && y < curPts;
+  $('survText').style.display = showTip ? '' : 'none';
+  $('survText').textContent = y >= 3 ? fill(t.survText, {b: inr(budget), y: y}) : t.tiny;
+  $('nextLot').textContent = fill(t.nextLot, {z: inr((safe + 1) * per * 100)});
+  const list = [...new Set([1, 2, 3, 5, 10, 20, safe, safe + 1].filter(x => x >= 1 && x <= 50))].sort((x, y) => x - y);
+  $('rows').innerHTML = list.map(l => {
+    const loss = l * per, pct = cap > 0 ? loss / cap * 100 : 100;
+    const n = loss > 0 ? Math.floor(cap / loss) : 0;
+    const c = pct <= 1 ? 'g' : pct <= 3 ? 'a' : 'r';
+    const col = c === 'g' ? 'var(--g)' : c === 'a' ? 'var(--a)' : 'var(--r)';
+    return `<tr><td><span class="dot" style="background:${col}"></span>${l}</td><td>${inr(loss)}</td><td class="${c}C"><b>${n}</b></td></tr>`;
+  }).join('');
+  const levels = [10000, 25000, 50000, 100000].filter(m => m < per * 100);
+  const maxLot = safe + 4;
+  for (let n = 1; n <= maxLot; n++) levels.push(n * per * 100);
+  const rowsL = levels.map(m => ({m, l: Math.max(1, Math.floor(m * 0.01 / per)), here: false}));
+  for (let i = rowsL.length - 1; i >= 0; i--) if (Math.round(rowsL[i].m) === Math.round(cap)) rowsL.splice(i, 1);
+  rowsL.push({m: cap, l: safe, here: true});
+  rowsL.sort((x, y) => x.m - y.m || (x.here ? -1 : 1));
+  const hi = rowsL.findIndex(x => x.here);
+  const view = rowsL.slice(Math.max(0, hi - 1), hi + 6);
+  $('ladder').innerHTML = view.map(x => `<tr class="${x.here ? 'here' : ''}"><td>${inr(x.m)}${x.here ? ' <span class="mute">← ' + t.gHere + '</span>' : ''}</td><td>${x.l}</td><td>${x.m > 0 ? Math.floor(x.m / (x.l * per)) : 0}</td></tr>`).join('');
+  const dayRs = Math.max(cap * 0.02, Math.min(safe * per, cap / 20)), unitsHeld = safe * lotSz;
+  const P = n => n + ' ' + (n === 1 ? t.ptW : t.ptsW);
+  $('dayPts').textContent = P(Math.max(1, Math.floor(dayRs / unitsHeld)));
+  $('dayRs').textContent = inr(dayRs) + ' · ' + fill(t.onLots, {l: safe + ' ' + (safe === 1 ? t.lot1 : t.lotN)});
+  const cp = Math.round(CHG / lotSz * 10) / 10;
+  $('chgPts').textContent = cp.toLocaleString('en-IN') + ' ' + (cp === 1 ? t.ptW : t.ptsW);
+  $('recPts').textContent = P(Math.ceil(per / lotSz + CHG / lotSz));
+  $('gProfit').textContent = fill(t.gProfitT, {g: inr(cap * 0.2)});
+  $('howText').textContent = fill(t.howText, {p: Math.round(per).toLocaleString('en-IN')});
+  const url = location.protocol.startsWith('http') ? location.href.split('#')[0].split('?')[0] : '';
+  $('share').href = 'https://wa.me/?text=' + encodeURIComponent(t.shareMsg + ' ' + url);
+  $('proud').hidden = !(k >= 20);
+  $('proud').href = 'https://wa.me/?text=' + encodeURIComponent(fill(t.proudMsg, {k: k}) + ' ' + url);
+  $('guides').href = lang + '/index.html'; $('howL').href = lang + '/how-safelot-calculates.html';
+  $('tabStk').href = 'stocks.html?lang=' + lang;
+  const aff = Math.floor(cap / (safe * lotSz));
+  $('afford').hidden = !(cap > 0 && aff < 400);
+  $('afford').textContent = fill(t.afford, {p: aff.toLocaleString('en-IN'), l: safe + ' ' + (safe === 1 ? t.lot1 : t.lotN)});
+  // Trade plan: the trader's own entry -> exit if wrong, exit if right (2x), time exit, day stop
+  const e = v('entry'), L = safe + ' ' + (safe === 1 ? t.lot1 : t.lotN);
+  $('plOut').hidden = !(e > 0); $('plHint').hidden = e > 0;
+  if (e > 0){
+    const d = Math.min(ptsNow, e), R = d * lotSz;
+    const pf = x => (Math.round(x * 20) / 20).toLocaleString('en-IN');
+    $('plW').textContent = '₹' + pf(e - d);
+    $('plWn').textContent = fill(e <= ptsNow ? t.plZero : t.plWn, {d: pf(d), loss: inr(safe * (R + CHG)), l: L});
+    $('plR').textContent = '₹' + pf(e + 2 * d);
+    $('plRn').textContent = fill(t.plRn, {d: pf(2 * d), gain: inr(safe * (2 * R - CHG)), l: L});
+    $('plDay').textContent = $('dayPts').textContent; $('plDayN').textContent = $('dayRs').textContent;
+    const w = 2 * R > CHG ? Math.ceil(10 * (R + CHG) / (3 * R) - 1e-9) : 99;
+    $('plWin').textContent = w <= 9 ? fill(t.plWin, {w: w}) : t.plWinX;
+    $('plWin').className = w <= 5 ? 'gC' : w <= 9 ? 'aC' : 'rC';
+    const cost = e * lotSz * safe;
+    $('plCash').hidden = !(cost > cap);
+    $('plCash').textContent = fill(t.plCash, {l: L, p: pf(e), c: inr(cost)});
+  }
+}
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; if (T[lang][k] && k !== 'howText') el.textContent = T[lang][k]; });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  calc();
+}
+
+document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#chips button').forEach(x => x.classList.toggle('on', x === b));
+  $('lot').value = b.dataset.lot;
+  if (!ptsTouched) $('pts').value = PTS[b.dataset.lot];
+  calc();
+}));
+$('pts').addEventListener('input', () => { ptsTouched = true; calc(); });
+$('capital').addEventListener('input', calc);
+$('entry').addEventListener('input', calc);
+$('lot').addEventListener('input', calc);
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; applyLang(); }));
+try { const P = new URLSearchParams(location.search), c = parseFloat(P.get('cap'));
+  if (c > 0) $('capital').value = Math.round(c);
+  const lt = P.get('lot'); if (lt && document.querySelector('#chips button[data-lot="' + parseInt(lt) + '"]')) document.querySelector('#chips button[data-lot="' + parseInt(lt) + '"]').click();
+} catch (e) {}
+applyLang();
+}
+</script>
 </body>
 </html>
