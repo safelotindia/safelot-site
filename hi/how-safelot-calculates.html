@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SafeLot कैसे गणना करता है | SafeLot</title>
+<title>Lot Size Aur Stop Loss Kaise Calculate Kare – SafeLot कैसे गणना करता है | SafeLot</title>
 <meta name="description" content="SafeLot का हर फ़ॉर्मूला, उसके पीछे के आंकड़े, उसकी सीमाएं और स्रोत। गणित खुद जांचें।">
 <link rel="canonical" href="https://safelot.in/hi/how-safelot-calculates.html">
 <link rel="alternate" hreflang="en" href="https://safelot.in/en/how-safelot-calculates.html"><link rel="alternate" hreflang="hi" href="https://safelot.in/hi/how-safelot-calculates.html"><link rel="alternate" hreflang="gu" href="https://safelot.in/gu/how-safelot-calculates.html">
@@ -18,13 +18,14 @@ h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15;margin:8px 0 12px}.lead{f
 table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.82rem;color:var(--mute);font-weight:600}
 td.n{text-align:right;white-space:nowrap;font-weight:700}ul{padding-left:20px}li{margin:6px 0}
 .cta{display:block;background:var(--g);color:#fff;text-decoration:none;border-radius:14px;padding:18px;margin:20px 0;text-align:center}.cta b{font-size:1.2rem;display:block}
-.more a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}footer{font-size:.8rem;color:var(--mute);margin:20px 0 40px}.src a{color:var(--mute)}</style>
+.more a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}footer{font-size:.8rem;color:var(--mute);margin:20px 0 40px}.src a{color:var(--mute)}
+.kick{color:var(--g);font-weight:700;font-size:.95rem;margin:4px 0 0}</style>
 <!--sl-head--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="theme-color" content="#1f7a4d"><script data-goatcounter="https://safelot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/sl-head-->
 </head>
 <body>
 <div class="wrap">
 <header><a class="brand" href="../index.html?lang=hi">SafeLot</a><nav><a href="../index.html?lang=hi">कैलकुलेटर</a><a href="index.html">गाइड</a></nav><div class="langs"><a href="../en/how-safelot-calculates.html" class="" hreflang="en">English</a><a href="../hi/how-safelot-calculates.html" class="on" hreflang="hi">हिंदी</a><a href="../gu/how-safelot-calculates.html" class="" hreflang="gu">ગુજરાતી</a></div></header>
-<h1>SafeLot कैसे गणना करता है</h1>
+<p class="kick">Lot Size Aur Stop Loss Kaise Calculate Kare</p><h1>SafeLot कैसे गणना करता है</h1>
 <p class="lead">कुछ छुपा नहीं। SafeLot के हर नंबर के पीछे यही नियम हैं, ताकि आप खुद जांच सकें।</p>
 <div class="card"><h2 style="font-size:1.1rem;margin:0 0 6px">1. सुरक्षित लॉट</h2><p style="margin:0">सुरक्षित लॉट = आपका पैसा × 1% ÷ 1 लॉट पर एक खराब ट्रेड का नुकसान, नीचे की ओर पूरा, कभी 1 से कम नहीं। 1% सीमा का मतलब: एक खराब ट्रेड आपके खाते का लगभग 1% से ज़्यादा नहीं ले सकता (सिवाय जब 1 लॉट ही बड़ा हो, जो कैलकुलेटर बताता है)।</p></div><div class="card"><h2 style="font-size:1.1rem;margin:0 0 6px">2. एक खराब ट्रेड</h2><p style="margin:0">इंडेक्स ऑप्शन के लिए: खराब ट्रेड के पॉइंट × लॉट साइज़ + चार्ज। ऑप्शन भाव में सामान्य खराब ट्रेड: NIFTY 30 पॉइंट (लॉट 65), BANKNIFTY 60 पॉइंट (लॉट 30), SENSEX 95 पॉइंट (लॉट 20)। खरीद + बिक्री पर प्रति लॉट लगभग ₹65 चार्ज। NIFTY: 30 × 65 + 65 = ₹2,015। कैलकुलेटर में पॉइंट बदल सकते हैं।</p></div><div class="card"><h2 style="font-size:1.1rem;margin:0 0 6px">3. कितने खराब ट्रेड झेलें</h2><p style="margin:0">आपका पैसा ÷ (सुरक्षित लॉट × एक खराब ट्रेड का नुकसान), नीचे की ओर पूरा। यह बताता है कि खाता लगातार कितनी गलतियां झेल सकता है।</p></div><div class="card"><h2 style="font-size:1.1rem;margin:0 0 6px">4. शेयर</h2><p style="margin:0">स्टॉप = शेयर भाव का 1% (बदल सकते हैं)। चार्ज ट्रेड वैल्यू का लगभग 0.1%। सुरक्षित शेयर = इन दोनों में छोटा: जितने शेयर आपका पैसा खरीद सके, और पैसा × 1% ÷ (स्टॉप + प्रति शेयर चार्ज)।</p></div><div class="card"><h2 style="font-size:1.1rem;margin:0 0 6px">5. आपका ट्रेड प्लान</h2><p style="margin:0">गलत हुए तो निकलें = आपका भाव − स्टॉप। सही हुए तो निकलें = आपका भाव + 2 × स्टॉप। इंट्राडे में 3:15 PM तक निकलें। दिन का स्टॉप = पेज पर दिखा वही दिन का नुकसान। &quot;10 में से W सही&quot; वह सबसे छोटा W है जिसमें 2× वाले W मुनाफ़े में से (10 − W) नुकसान घटाने पर, चार्ज के बाद, नतीजा माइनस न हो।</p></div><div class="card"><h2 style="font-size:1.1rem;margin:0 0 6px">6. सीमाएं — ज़रूर पढ़ें</h2><p style="margin:0">तेज़ बाज़ार में ऑर्डर आपके एग्ज़िट से खराब भाव पर भर सकता है, इसलिए असली नुकसान थोड़ा ज़्यादा हो सकता है। ऑप्शन आपके एग्ज़िट भाव से उछलकर निकल सकता है। लॉट साइज़, चार्ज और मार्जिन बदलते हैं; अपने ब्रोकर ऐप में देखें। SafeLot ट्रेड नहीं चुनता, भाव का अनुमान नहीं लगाता, मुनाफ़े का वादा नहीं करता। यह आपका साइज़ इतना छोटा रखता है कि सीखते समय आप टिके रहें।</p></div>
 <h2 style="font-size:1.15rem">यह क्यों ज़रूरी है</h2>
