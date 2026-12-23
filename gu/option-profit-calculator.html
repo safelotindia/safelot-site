@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ઓપ્શન પ્રોફિટ લોસ કેલ્ક્યુલેટર (નિફ્ટી, બેંક નિફ્ટી, સેન્સેક્સ) ચાર્જ સાથે | SafeLot</title>
+<meta name="description" content="NIFTY, બેંક નિફ્ટી, સેન્સેક્સ માટે મફત ઓપ્શન પ્રોફિટ-લોસ કેલ્ક્યુલેટર. ખરીદ ભાવ, વેચાણ ભાવ અને લોટ નાખો: પોઇન્ટ, કુલ P&amp;L, બધા ચાર્જ (STT, GST, એક્સચેન્જ) અને સાચો નફો. 2026ના રેટ.">
+<link rel="canonical" href="https://safelot.in/gu/option-profit-calculator.html">
+<link rel="alternate" hreflang="en" href="https://safelot.in/en/option-profit-calculator.html"><link rel="alternate" hreflang="hi" href="https://safelot.in/hi/option-profit-calculator.html"><link rel="alternate" hreflang="gu" href="https://safelot.in/gu/option-profit-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#1d2321,#e9eeea);--mute:light-dark(#5f6b66,#9fb0a8);--line:light-dark(#dfe4e0,#2c3530);--g:#1f7a4d}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.brand{font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none}nav a{color:var(--ink);margin-left:12px;font-size:.95rem}
+.langs a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-left:6px;color:var(--ink);text-decoration:none;font-size:.9rem}.langs a.on{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15;margin:8px 0 12px}.lead{font-size:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.82rem;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700}ul{padding-left:20px}li{margin:6px 0}
+.cta{display:block;background:var(--g);color:#fff;text-decoration:none;border-radius:14px;padding:18px;margin:20px 0;text-align:center}.cta b{font-size:1.2rem;display:block}
+.more a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}footer{font-size:.8rem;color:var(--mute);margin:20px 0 40px}.src a{color:var(--mute)}
+.kick{color:var(--g);font-weight:700;font-size:.95rem;margin:4px 0 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ઓપ્શનનો નફો કેવી રીતે નીકળે?", "acceptedAnswer": {"@type": "Answer", "text": "નફો = (વેચાણ ભાવ − ખરીદ ભાવ) × લોટ સાઇઝ × લોટ, પછી ચાર્જ બાદ કરો. ચાર્જ: બ્રોકરેજ, STT, એક્સચેન્જ ફી, SEBI ફી, સ્ટેમ્પ ડ્યુટી અને GST."}}, {"@type": "Question", "name": "NIFTYના 1 લોટ પર કેટલો ચાર્જ લાગે?", "acceptedAnswer": {"@type": "Answer", "text": "₹120 પર ખરીદ અને ₹90 પર વેચાણ, 1 લોટ, ₹20 પ્રતિ ઓર્ડર બ્રોકરેજ: કુલ ચાર્જ લગભગ ₹62. SafeLotની ગાઇડમાં ગોળ સંખ્યા લગભગ ₹65 પ્રતિ લોટ લીધી છે."}}, {"@type": "Question", "name": "2026માં ઓપ્શન પર STT કેટલો છે?", "acceptedAnswer": {"@type": "Answer", "text": "1 એપ્રિલ 2026થી ઓપ્શન વેચવા પર પ્રીમિયમનો 0.15% STT લાગે છે (પહેલાં 0.1% હતો)."}}]}</script>
+<!--sl-head--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="theme-color" content="#1f7a4d"><script data-goatcounter="https://safelot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/sl-head-->
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="../index.html?lang=gu">SafeLot</a><nav><a href="../index.html?lang=gu">કેલ્ક્યુલેટર</a><a href="index.html">ગાઇડ</a></nav><div class="langs"><a href="../en/option-profit-calculator.html" class="" hreflang="en">English</a><a href="../hi/option-profit-calculator.html" class="" hreflang="hi">हिंदी</a><a href="../gu/option-profit-calculator.html" class="on" hreflang="gu">ગુજરાતી</a></div></header>
+<style>.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.tool label{display:block;font-weight:700;font-size:.95rem;margin:10px 0 4px}.tool input,.tool select{width:100%;padding:10px;font-size:1.1rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.res{margin-top:14px;padding:14px;border-radius:12px;background:light-dark(#eef6f1,#1e2c25)}
+.big{font-size:1.9rem;font-weight:800}.up{color:#1f7a4d}.dn{color:#b3261e}.t{width:100%;border-collapse:collapse}.t td,.t th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.t td:first-child,.t th:first-child{text-align:left}
+.src{font-size:.82rem;color:var(--mute)}.t th{font-size:.78rem;white-space:normal;vertical-align:bottom}.t td{white-space:nowrap}</style><h1>ઓપ્શન પ્રોફિટ-લોસ કેલ્ક્યુલેટર</h1><p class="lead">ખરીદ અને વેચાણનો ભાવ લખો. દરેક ચાર્જ કપાયા પછીનો સાચો નફો જુઓ, રૂપિયા અને પોઇન્ટમાં. 2026ના રેટ (STT 0.15%).</p>
+<div class="tool"><div class="g2"><div><label for="ix">ઇન્ડેક્સ</label><select id="ix"></select></div><div><label for="lt">લોટ</label><input id="lt" type="number" inputmode="numeric" value="1" min="1" step="1"></div>
+<div><label for="bp">ખરીદ ભાવ (₹)</label><input id="bp" type="number" inputmode="decimal" value="120" min="0" step="0.05"></div><div><label for="sp">વેચાણ ભાવ (₹)</label><input id="sp" type="number" inputmode="decimal" value="180" min="0" step="0.05"></div></div>
+<details><summary>દરેક ઓર્ડરનું બ્રોકરેજ (₹) · તમારા ટ્રેડિંગ ખાતાના પૈસા (ઇચ્છો તો, ₹)</summary><label for="br">દરેક ઓર્ડરનું બ્રોકરેજ (₹)</label><input id="br" type="number" inputmode="decimal" value="20" min="0" step="1"><label for="cp">તમારા ટ્રેડિંગ ખાતાના પૈસા (ઇચ્છો તો, ₹)</label><input id="cp" type="number" inputmode="numeric" placeholder="100000" min="0" step="1000"></details>
+<div class="res"><table class="t"><tr><td>પોઇન્ટ</td><td id="pts"></td></tr><tr><td>કુલ</td><td id="gr"></td></tr><tr><td>ચાર્જ</td><td id="ch"></td></tr></table>
+<p style="margin:10px 0 0">સાચો નફો / નુકસાન</p><div id="ne" class="big"></div><p id="be" class="src"></p><p id="pc" hidden></p><p id="wn" hidden><a href="../index.html?lang=gu">એક ટ્રેડમાં પૈસાના 1%થી વધુ નુકસાનથી જ ખાતાં ખતમ થાય છે. SafeLotમાં તમારી સાચી સાઇઝ જુઓ →</a></p></div></div>
+<a class="cta" href="../index.html?lang=gu"><b>આગલા ટ્રેડ પહેલાં જુઓ તમારા પૈસા કેટલા લોટ સુરક્ષિત ઉપાડી શકે →</b>SafeLot કેલ્ક્યુલેટર</a><h2 style="font-size:1.15rem">FAQ</h2><details><summary><b>ઓપ્શનનો નફો કેવી રીતે નીકળે?</b></summary><p>નફો = (વેચાણ ભાવ − ખરીદ ભાવ) × લોટ સાઇઝ × લોટ, પછી ચાર્જ બાદ કરો. ચાર્જ: બ્રોકરેજ, STT, એક્સચેન્જ ફી, SEBI ફી, સ્ટેમ્પ ડ્યુટી અને GST.</p></details><details><summary><b>NIFTYના 1 લોટ પર કેટલો ચાર્જ લાગે?</b></summary><p>₹120 પર ખરીદ અને ₹90 પર વેચાણ, 1 લોટ, ₹20 પ્રતિ ઓર્ડર બ્રોકરેજ: કુલ ચાર્જ લગભગ ₹62. SafeLotની ગાઇડમાં ગોળ સંખ્યા લગભગ ₹65 પ્રતિ લોટ લીધી છે.</p></details><details><summary><b>2026માં ઓપ્શન પર STT કેટલો છે?</b></summary><p>1 એપ્રિલ 2026થી ઓપ્શન વેચવા પર પ્રીમિયમનો 0.15% STT લાગે છે (પહેલાં 0.1% હતો).</p></details><p class="src">ચાર્જ રેટ: બ્રોકરેજ તમે નાખો (ફ્લેટ-ફી બ્રોકર ₹20 પ્રતિ ઓર્ડર), વેચાણ પર STT 0.15%, NSE 0.03553% / BSE 0.0325% એક્સચેન્જ ફી, SEBI ₹10 પ્રતિ કરોડ, ખરીદ પર સ્ટેમ્પ 0.003%, GST 18%. 23 ડિસેમ્બર 2026ના રોજ તપાસ્યું. અંતિમ આંકડો તમારી કોન્ટ્રેક્ટ નોટમાં.</p><div class="more"><h2 style="font-size:1.1rem">મફત ટ્રેડિંગ ટૂલ</h2><a href="nifty-lot-size.html"><b>નિફ્ટીનો લોટ સાઇઝ આજે: 65</b></a><a href="option-charges-calculator.html"><b>ઓપ્શન ચાર્જ કેલ્ક્યુલેટર</b></a></div><script>
+const IDX=[["NIFTY", "NSE", 65, 65], ["BANKNIFTY", "NSE", 30, 30], ["FINNIFTY", "NSE", 60, 60], ["MIDCPNIFTY", "NSE", 120, 120], ["NIFTYNXT50", "NSE", 25, 25], ["SENSEX", "BSE", 20, 25], ["BANKEX", "BSE", 30, 30], ["SENSEX50", "BSE", 75, 75]], R={"stt": 0.0015, "txn": {"NSE": 0.0003553, "BSE": 0.000325}, "sebi": 1e-06, "stamp": 3e-05, "gst": 0.18, "brok": 20}, SW='2027-01-01';
+function lotOf(i){const x=IDX[i];return (new Date()>=new Date(SW+'T00:00:00+05:30'))?x[3]:x[2];}
+function chg(buy,sell,qty,ex,brok){const bv=buy*qty,sv=sell*qty,d={brok:2*brok,stt:R.stt*sv,txn:R.txn[ex]*(bv+sv),sebi:R.sebi*(bv+sv),stamp:R.stamp*bv};d.gst=R.gst*(d.brok+d.txn+d.sebi);d.total=d.brok+d.stt+d.txn+d.sebi+d.stamp+d.gst;return d;}
+function inr(v,dec){const n=Math.abs(v);return (v<0?'−':'')+'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
+function num(id){const v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0;}
+function fillSel(){const s=document.getElementById('ix');IDX.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x[0]+' · '+lotOf(i);s.appendChild(o);});}
+fillSel();const S={"be": "બરાબરી: ફક્ત ચાર્જ ભરવા દરેક ટ્રેડમાં લગભગ {b} પોઇન્ટ જોઈએ.", "pct": "આ પરિણામ તમારા પૈસાનો {p}% છે."};
+function go(){const i=+document.getElementById('ix').value,q=lotOf(i)*Math.max(1,Math.round(num('lt'))),b=num('bp'),s=num('sp'),c=chg(b,s,q,IDX[i][1],num('br')),g=(s-b)*q,n=g-c.total,pt=s-b,cap=num('cp');
+document.getElementById('pts').textContent=(pt>0?'+':'')+pt.toFixed(2);document.getElementById('gr').textContent=inr(g);document.getElementById('ch').textContent=inr(-c.total,2);
+const ne=document.getElementById('ne');ne.textContent=inr(n);ne.className='big '+(n>=0?'up':'dn');
+document.getElementById('be').textContent=S.be.replace('{b}',(c.total/q).toFixed(1));
+const pc=document.getElementById('pc'),w=document.getElementById('wn');if(cap>0){const p=n/cap*100;pc.textContent=S.pct.replace('{p}',(p>0?'+':'')+p.toFixed(1));pc.hidden=false;w.hidden=!(p<-1);}else{pc.hidden=true;w.hidden=true;}}
+['ix','lt','bp','sp','br','cp'].forEach(id=>document.getElementById(id).addEventListener('input',go));go();</script>
+<!--sl-share--><a href="https://wa.me/?text=%E0%AA%9C%E0%AB%81%E0%AA%93%20%E0%AA%A4%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AA%BE%20%E0%AA%AA%E0%AB%88%E0%AA%B8%E0%AA%BE%E0%AA%AE%E0%AA%BE%E0%AA%82%20%E0%AA%95%E0%AB%87%E0%AA%9F%E0%AA%B2%E0%AA%BE%20%E0%AA%B2%E0%AB%8B%E0%AA%9F%20%E0%AA%B8%E0%AB%81%E0%AA%B0%E0%AA%95%E0%AB%8D%E0%AA%B7%E0%AA%BF%E0%AA%A4%20%E0%AA%9B%E0%AB%87.%20%E0%AA%AE%E0%AA%AB%E0%AA%A4%3A%20https%3A//safelot.in/gu/option-profit-calculator.html" target="_blank" rel="noopener" style="display:block;text-align:center;border:2px solid #1f7a4d;color:#1f7a4d;border-radius:14px;padding:14px;margin:18px 0;font-weight:800;text-decoration:none">કોઈ ટ્રેડર મિત્રને WhatsApp પર મોકલો</a><!--/sl-share-->
+<footer><p>ફક્ત શિક્ષણ માટે. SafeLot કોઈ શેર, ઓપ્શન કે ટ્રેડની સલાહ આપતું નથી. આંકડા NIFTY પર આધારિત છે: લોટ સાઇઝ 65, 30 પોઇન્ટનો ખરાબ ટ્રેડ અને પ્રતિ લોટ લગભગ ₹65 ચાર્જ. લોટ સાઇઝ બદલાય છે, તમારી બ્રોકર એપમાં જુઓ. ડેરિવેટિવ્સ ટ્રેડિંગમાં ઘણું જોખમ છે.</p><p>SafeLot · કોઈ પણ સ્ટ્રેટેજી અપનાવો. અમે તમને ટકાવી રાખીએ છીએ.</p><!--sl-copy--><p style="font-size:.78rem">© 2026 SafeLot. All rights reserved. Free to use; copying for commercial use is not allowed (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">licence</a>).</p><!--/sl-copy--></footer>
+</div>
+</body>
+</html>
