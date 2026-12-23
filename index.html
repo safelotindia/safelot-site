@@ -69,6 +69,7 @@
   </header>
 
   <p class="tagline" data-t="tag" style="font-size:1.15rem;font-weight:800;margin:0 0 12px;line-height:1.35">Plan every trade like a pro desk: your lot, your stop, your daily limit. 10 seconds, free.</p>
+  <a id="planL" href="en/daily-trade-plan.html" data-t="planL" style="display:block;text-align:center;background:#1f7a4d;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;margin:0 0 12px;font-size:1.05rem">📅 Make today's plan + streak →</a>
   <nav class="tabs"><a class="on" href="./" data-t="tabIdx">Index options</a><a id="tabStk" href="stocks.html" data-t="tabStk">Shares / Stocks</a></nav>
   <div class="card">
     <label class="q" for="capital" data-t="q">How much money is in your trading account?</label>
@@ -183,6 +184,7 @@ Object.assign(T.gu,{howL:'SafeLot કેવી રીતે ગણતરી ક�
 Object.assign(T.en,{plTitle:"Your trade plan: exits first, then entry",plQ:"Price of the option you want to buy (₹)",plHint:"Type the price. SafeLot shows where to get out, before you get in.",plWrong:"Exit if wrong",plRight:"Exit if right",plTimeL:"Exit by time",plTime:"3:15 pm",plTimeN:"close intraday trades",plWn:"{d} points down · loss {loss} on {l}",plZero:"the whole price can go to zero · loss {loss} on {l}",plRn:"{d} points up · profit {gain} on {l}",plWin:"Right in just {w} of 10 such trades = you don't lose money (after charges).",plWinX:"Charges eat this whole move. Skip this trade.",plCash:"Your money can't pay for this: {l} at ₹{p} costs {c}.",plRule:"Write these 4 exits down before you click Buy. Never move the red exit further away."});
 Object.assign(T.hi,{plTitle:"आपका ट्रेड प्लान: पहले एग्ज़िट, फिर एंट्री",plQ:"जो ऑप्शन खरीदना है उसका भाव (₹)",plHint:"भाव लिखें। SafeLot अंदर जाने से पहले बताएगा कि बाहर कहाँ निकलना है।",plWrong:"गलत हुए तो निकलें",plRight:"सही हुए तो निकलें",plTimeL:"समय पर निकलें",plTime:"3:15 PM",plTimeN:"इंट्राडे ट्रेड बंद करें",plWn:"{d} पॉइंट नीचे · नुकसान {loss} ({l} पर)",plZero:"पूरा भाव डूब सकता है · नुकसान {loss} ({l} पर)",plRn:"{d} पॉइंट ऊपर · मुनाफ़ा {gain} ({l} पर)",plWin:"ऐसे 10 में से सिर्फ़ {w} ट्रेड सही हों = पैसा नहीं घटेगा (चार्ज के बाद)।",plWinX:"चार्ज ही इस पूरी चाल को खा जाते हैं। ऐसा ट्रेड छोड़ दें।",plCash:"आपका पैसा इसके लिए काफ़ी नहीं: {l} ₹{p} पर = {c}।",plRule:"Buy दबाने से पहले ये 4 एग्ज़िट लिख लें। लाल एग्ज़िट को कभी और दूर न खिसकाएं।"});
 Object.assign(T.gu,{plTitle:"તમારો ટ્રેડ પ્લાન: પહેલાં એક્ઝિટ, પછી એન્ટ્રી",plQ:"જે ઓપ્શન ખરીદવો છે તેનો ભાવ (₹)",plHint:"ભાવ લખો. SafeLot અંદર જતાં પહેલાં બતાવશે કે બહાર ક્યાં નીકળવું.",plWrong:"ખોટા પડો તો નીકળો",plRight:"સાચા પડો તો નીકળો",plTimeL:"સમયે નીકળો",plTime:"3:15 PM",plTimeN:"ઇન્ટ્રાડે ટ્રેડ બંધ કરો",plWn:"{d} પોઇન્ટ નીચે · નુકસાન {loss} ({l} પર)",plZero:"આખો ભાવ ડૂબી શકે · નુકસાન {loss} ({l} પર)",plRn:"{d} પોઇન્ટ ઉપર · નફો {gain} ({l} પર)",plWin:"આવા 10માંથી ફક્ત {w} ટ્રેડ સાચા પડે = પૈસા નહીં ઘટે (ચાર્જ પછી).",plWinX:"ચાર્જ જ આ આખી ચાલ ખાઈ જાય છે. આવો ટ્રેડ છોડી દો.",plCash:"તમારા પૈસા આ માટે પૂરતા નથી: {l} ₹{p} પર = {c}.",plRule:"Buy દબાવતાં પહેલાં આ 4 એક્ઝિટ લખી લો. લાલ એક્ઝિટને ક્યારેય વધુ દૂર ન ખસેડો."});
+Object.assign(T.en,{planL:"📅 Make today's plan + streak →"});Object.assign(T.hi,{planL:"📅 आज का प्लान बनाएं + स्ट्रीक →"});Object.assign(T.gu,{planL:"📅 આજનો પ્લાન બનાવો + સ્ટ્રીક →"});
 // One bad trade on 1 lot = stop points × lot size + charges. NIFTY: 30 × 65 + 65 = ₹2,015.
 const PTS = {65:30, 30:60, 20:95};   // typical bad-trade stop in option-price points per index
 // BSE: SENSEX lot 20 -> 25 for Jan 2027 expiries (notice 20260930-58)
@@ -251,7 +253,7 @@ function calc(){
   $('proud').hidden = !(cap > 0 && pctN <= 1);
   $('proud').href = 'https://wa.me/?text=' + encodeURIComponent(fill(t.proudMsg, {k: k}) + ' ' + url);
   $('guides').href = lang + '/index.html'; $('toolsL').href = lang + '/nifty-lot-size.html'; $('rulesL').href = lang + '/rules.html'; $('chL').href = lang + '/challenge.html'; $('howL').href = lang + '/how-safelot-calculates.html';
-  $('tabStk').href = 'stocks.html?lang=' + lang;
+  $('tabStk').href = 'stocks.html?lang=' + lang; $('planL').href = lang + '/daily-trade-plan.html';
   const aff = Math.floor(cap / (safe * lotSz));
   $('afford').hidden = !(cap > 0 && aff < 400);
   $('afford').textContent = fill(t.afford, {p: aff.toLocaleString('en-IN'), l: safe + ' ' + (safe === 1 ? t.lot1 : t.lotN)});

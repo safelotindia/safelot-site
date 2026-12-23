@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today&#x27;s Trading Plan + Streak: lots, stop loss, daily loss limit (free) | SafeLot</title>
+<meta name="description" content="Make today&#x27;s trade plan in 10 seconds before the market opens: your lots, your stop, your daily loss limit. In the evening tick if you followed it and build a streak. Free, no login.">
+<link rel="canonical" href="https://safelot.in/en/daily-trade-plan.html">
+<link rel="alternate" hreflang="en" href="https://safelot.in/en/daily-trade-plan.html"><link rel="alternate" hreflang="hi" href="https://safelot.in/hi/daily-trade-plan.html"><link rel="alternate" hreflang="gu" href="https://safelot.in/gu/daily-trade-plan.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#1d2321,#e9eeea);--mute:light-dark(#5f6b66,#9fb0a8);--line:light-dark(#dfe4e0,#2c3530);--g:#1f7a4d}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.brand{font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none}nav a{color:var(--ink);margin-left:12px;font-size:.95rem}
+.langs a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-left:6px;color:var(--ink);text-decoration:none;font-size:.9rem}.langs a.on{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15;margin:8px 0 12px}.lead{font-size:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.82rem;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700}ul{padding-left:20px}li{margin:6px 0}
+.cta{display:block;background:var(--g);color:#fff;text-decoration:none;border-radius:14px;padding:18px;margin:20px 0;text-align:center}.cta b{font-size:1.2rem;display:block}
+.more a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}footer{font-size:.8rem;color:var(--mute);margin:20px 0 40px}.src a{color:var(--mute)}
+.kick{color:var(--g);font-weight:700;font-size:.95rem;margin:4px 0 0}</style>
+<!--sl-head--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="theme-color" content="#1f7a4d"><script data-goatcounter="https://safelot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!--/sl-head-->
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="../index.html?lang=en">SafeLot</a><nav><a href="../index.html?lang=en">Calculator</a><a href="index.html">Guides</a></nav><div class="langs"><a href="../en/daily-trade-plan.html" class="on" hreflang="en">English</a><a href="../hi/daily-trade-plan.html" class="" hreflang="hi">हिंदी</a><a href="../gu/daily-trade-plan.html" class="" hreflang="gu">ગુજરાતી</a></div></header>
+<style>.dp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.dp label{display:block;font-weight:700;margin:0 0 6px}.dp input{width:100%;padding:10px;font-size:1.4rem;font-weight:700;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)}
+.ch{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.ch button,.bt{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:999px;font-size:.95rem;min-height:44px;cursor:pointer}
+.ch button.on{background:var(--ink);color:var(--bg)}.big{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#1f7a4d;color:#fff;font-size:1.1rem;font-weight:800;cursor:pointer}
+.pl{width:100%;border-collapse:collapse;margin-top:12px}.pl td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}.pl td:last-child{text-align:right}.pl b{font-size:1.25rem}
+.m{color:var(--mute);font-size:.85rem}.rd{color:#b3261e}.gn{color:#1f7a4d}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row .bt{flex:1 1 40%}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:10px 0}.dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--line)}.dots i.g{background:#1f7a4d}.dots i.r{background:#b3261e}.dots i.t{outline:2px solid var(--ink);outline-offset:1px}
+.stk{font-size:1.4rem;font-weight:800;margin:4px 0}.wa{display:inline-block;margin-top:8px;background:#1f7a4d;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:700}
+.dp[hidden],.dp [hidden]{display:none!important}</style><h1>Today's plan</h1><p class="lead">Before the market opens: lock your plan. After it closes: tick if you followed it. Pro desks win by following the plan, day after day.</p>
+<div class="dp" id="planBox"><label for="cap">Money in your trading account (₹)</label><input id="cap" type="number" inputmode="numeric" min="0" step="1000">
+<div class="ch" id="ch"><button type="button">NIFTY</button><button type="button">BANKNIFTY</button><button type="button">SENSEX</button></div>
+<table class="pl"><tr><td>Lots per trade</td><td><b id="pLots"></b></td></tr>
+<tr><td><span class="rd">Exit if wrong</span></td><td><b id="pStop" class="rd"></b><div class="m" id="pStopN"></div></td></tr>
+<tr><td>Stop for the day after losing</td><td><b id="pDay"></b><div class="m" id="pDayN"></div></td></tr></table>
+<p id="pMin" hidden style="font-weight:700;color:#a86a00"></p><p id="pSmall" class="rd" hidden style="font-weight:700"></p>
+<button class="big" id="lock" type="button">Lock today's plan 🔒</button>
+<div id="lockedBox" hidden><p class="gn" style="font-weight:800;margin:12px 0 4px" id="lockedT"></p><button class="bt" id="chg" type="button">Change plan</button></div>
+<p class="m" id="how" style="margin:10px 0 0"></p></div>
+<div class="dp" id="chk" hidden><h2 style="font-size:1.1rem;margin:0" id="chkQ"></h2><p class="m" id="eve">Tick after the market closes (3:30 pm).</p>
+<div class="row"><button class="bt" id="yes" type="button">Yes ✅</button><button class="bt" id="no" type="button">No ❌</button></div>
+<div class="row"><button class="bt" id="skip" type="button">No trade today (plan kept)</button></div>
+<div id="why" hidden><p style="font-weight:700;margin:12px 0 0">Which rule broke?</p><div class="row" style="flex-direction:column">
+<button class="bt" id="r_lots" type="button">Took more lots</button><button class="bt" id="r_stop" type="button">Did not exit at the stop</button><button class="bt" id="r_day" type="button">Kept trading after the daily limit</button></div></div></div>
+<p id="done" hidden style="font-weight:800"></p>
+<div class="dp" id="stBox"><h2 style="font-size:1.1rem;margin:0">Your streak</h2><p class="stk" id="stk"></p><p class="m" id="best"></p>
+<div class="dots" id="dots"></div><p class="m">Last 30 days · green = followed · red = broken · grey = no plan</p><p id="most" class="rd" hidden></p>
+<a class="wa" id="wa" target="_blank" rel="noopener">Share my streak on WhatsApp</a></div>
+<p class="m">Saved only on this phone or computer. No login, nothing is sent to us. Clearing browser data or changing phone resets it.</p><p><a href="../index.html?lang=en"><b>Full calculator: growth ladder, option price exits →</b></a></p><script>
+const S={"title": "Today's Trading Plan + Streak: lots, stop loss, daily loss limit (free)", "desc": "Make today's trade plan in 10 seconds before the market opens: your lots, your stop, your daily loss limit. In the evening tick if you followed it and build a streak. Free, no login.", "h1": "Today's plan", "lead": "Before the market opens: lock your plan. After it closes: tick if you followed it. Pro desks win by following the plan, day after day.", "q": "Money in your trading account (₹)", "lots": "Lots per trade", "stop": "Exit if wrong", "stopN": "{p} points below your buy price · loss {l} per trade", "day": "Stop for the day after losing", "dayN": "{p} points on {lots}", "small": "With this money one full stop ({l}) is more than your daily limit. Exit by {p} points, so one loss stays inside the day limit.", "minP": "1 lot is the smallest size, so each bad trade takes {pct}% of your money (safe is 1%). Until your money reaches {z}, stay at 1 lot and follow the day stop below.", "lock": "Lock today's plan 🔒", "locked": "Locked for {d}. Follow it today.", "change": "Change plan", "chkQ": "Did you follow today's plan?", "chkPrev": "You did not tick {d}. Did you follow that plan?", "eve": "Tick after the market closes (3:30 pm).", "yes": "Yes ✅", "no": "No ❌", "skip": "No trade today (plan kept)", "why": "Which rule broke?", "rLots": "Took more lots", "rStop": "Did not exit at the stop", "rDay": "Kept trading after the daily limit", "okY": "Done. Following the plan is the whole job.", "okN": "Noted. Tomorrow is a new plan.", "stT": "Your streak", "streak": "🔥 {n} days in a row: plan followed", "streak0": "Streak: 0 days. Lock a plan and tick it tonight.", "best": "Best: {n} days", "leg": "Last 30 days · green = followed · red = broken · grey = no plan", "most": "Rule you break most: {r} ({n} times)", "share": "Share my streak on WhatsApp", "shareMsg": "Day {n}: I followed my trading plan ✅ Make yours free:", "shareMsg0": "I plan every trade before the market opens. Make yours free:", "lot1": "lot", "lotN": "lots", "ptsW": "points", "how": "Same maths as the SafeLot calculator: 1% of your money per bad trade, stop of {p} points + about ₹65 charges per lot.", "priv": "Saved only on this phone or computer. No login, nothing is sent to us. Clearing browser data or changing phone resets it.", "calc": "Full calculator: growth ladder, option price exits →"}, LOC='en-IN', KEY='safelot_daily_v1';
+const PTS={65:30,30:60,20:95,25:95}, CHG=65;
+const IX=[['NIFTY',65],['BANKNIFTY',30],['SENSEX',20]];
+if(new Date()>=new Date('2027-01-01T00:00:00+05:30'))IX[2][1]=25;
+const $=id=>document.getElementById(id), f=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const inr=x=>'₹'+Math.round(Math.max(0,x)).toLocaleString('en-IN');
+const day=(o)=>{const d=new Date(Date.now()+5.5*3600e3-(o||0)*864e5);return d.toISOString().slice(0,10);};
+const lab=k=>new Date(k+'T12:00:00+05:30').toLocaleDateString(LOC,{day:'numeric',month:'short'});
+function gc(p){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'daily-'+p,title:'daily '+p,event:true});}catch(e){}}
+let D={cap:100000,ix:0,days:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.days)D=x;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function plan(cap,i){const lot=IX[i][1],pts=PTS[lot],per=pts*lot+CHG,safe=Math.max(1,Math.floor(cap*0.01/per)),loss=safe*per;
+ const dayRs=Math.max(cap*0.02,Math.min(safe*per,cap/20)),dayPts=Math.max(1,Math.floor(dayRs/(safe*lot)));
+ return {ix:IX[i][0],lot,pts,lots:safe,loss,dayRs,dayPts,cap};}
+const L=n=>n+' '+(n===1?S.lot1:S.lotN);
+function showPlan(p){
+ $('pLots').textContent=L(p.lots);
+ $('pStop').textContent=p.pts+' '+S.ptsW;$('pStopN').textContent=f(S.stopN,{p:p.pts,l:inr(p.loss)});
+ $('pDay').textContent=inr(p.dayRs);$('pDayN').textContent=f(S.dayN,{p:p.dayPts,lots:L(p.lots)});
+ const ov=p.cap>0&&p.lots===1&&p.loss>p.cap*0.01;$('pMin').hidden=!ov;if(ov)$('pMin').textContent=f(S.minP,{pct:(Math.round(p.loss/p.cap*1000)/10).toLocaleString('en-IN'),z:inr((p.pts*p.lot+CHG)*100)});
+ const sm=p.loss>p.dayRs;$('pSmall').hidden=!sm;if(sm)$('pSmall').textContent=f(S.small,{l:inr(p.loss),p:p.dayPts});
+ $('how').textContent=f(S.how,{p:p.pts});}
+function cur(){const c=parseFloat($('cap').value);return plan(isFinite(c)&&c>0?c:0,D.ix);}
+function stats(){const ks=Object.keys(D.days).filter(k=>D.days[k].f).sort();let run=0,best=0,cnt={lots:0,stop:0,day:0};
+ ks.forEach(k=>{const v=D.days[k].f;if(v==='y'||v==='skip'){run++;best=Math.max(best,run);}else{run=0;if(cnt[v]!==undefined)cnt[v]++;}});
+ return {n:run,best,cnt,any:ks.length>0};}
+function pending(){const t=day();if(D.days[t]&&D.days[t].plan&&!D.days[t].f)return t;
+ for(let o=1;o<=7;o++){const k=day(o);if(D.days[k]&&D.days[k].plan&&!D.days[k].f)return k;}return null;}
+function render(){
+ const t=day(),today=D.days[t];const locked=!!(today&&today.plan&&!today.edit);
+ $('cap').disabled=locked;document.querySelectorAll('#ch button').forEach((b,i)=>{b.disabled=locked;b.classList.toggle('on',i===(locked?IX.findIndex(x=>x[0]===today.plan.ix):D.ix));});
+ showPlan(locked?today.plan:cur());
+ $('lock').hidden=locked;$('lockedBox').hidden=!locked;if(locked)$('lockedT').textContent=f(S.locked,{d:lab(t)});
+ const p=pending();$('chk').hidden=!p;
+ if(p){$('chkQ').textContent=p===t?S.chkQ:f(S.chkPrev,{d:lab(p)});$('chk').dataset.k=p;$('eve').hidden=p!==t;$('why').hidden=true;}
+ const s=stats();$('stk').textContent=s.n>0?f(S.streak,{n:s.n}):S.streak0;$('best').textContent=s.best>0?f(S.best,{n:s.best}):'';
+ const mk=Object.entries(s.cnt).sort((a,b)=>b[1]-a[1])[0];$('most').hidden=!(mk&&mk[1]>0);
+ if(mk&&mk[1]>0)$('most').textContent=f(S.most,{r:S[{lots:'rLots',stop:'rStop',day:'rDay'}[mk[0]]],n:mk[1]});
+ let h='';for(let o=29;o>=0;o--){const k=day(o),v=D.days[k];const c=v&&v.f?((v.f==='y'||v.f==='skip')?'g':'r'):'';h+='<i class="'+c+(o===0?' t':'')+'" title="'+lab(k)+'"></i>';}
+ $('dots').innerHTML=h;
+ const url=location.protocol.startsWith('http')?location.href.split('#')[0].split('?')[0]:'';
+ $('wa').href='https://wa.me/?text='+encodeURIComponent((s.n>0?f(S.shareMsg,{n:s.n}):S.shareMsg0)+' '+url);}
+$('cap').value=D.cap||100000;
+$('cap').addEventListener('input',()=>{const c=parseFloat($('cap').value);if(c>0){D.cap=Math.round(c);save();}render();});
+document.querySelectorAll('#ch button').forEach((b,i)=>b.addEventListener('click',()=>{D.ix=i;save();render();}));
+$('lock').addEventListener('click',()=>{const p=cur();if(!(p.cap>0))return;const t=day();D.days[t]=Object.assign(D.days[t]||{},{plan:p,at:Date.now()});delete D.days[t].edit;save();gc('lock');render();});
+$('chg').addEventListener('click',()=>{const t=day();if(D.days[t]){D.days[t].edit=1;delete D.days[t].plan;delete D.days[t].f;}save();render();});
+function answer(v){const k=$('chk').dataset.k;if(!k||!D.days[k])return;D.days[k].f=v;save();gc(v==='y'||v==='skip'?'yes':'no-'+v);
+ $('done').textContent=(v==='y'||v==='skip')?S.okY:S.okN;$('done').className=(v==='y'||v==='skip')?'gn':'rd';$('done').hidden=false;render();}
+$('yes').addEventListener('click',()=>answer('y'));$('skip').addEventListener('click',()=>answer('skip'));
+$('no').addEventListener('click',()=>{$('why').hidden=false;});
+['lots','stop','day'].forEach(r=>$('r_'+r).addEventListener('click',()=>answer(r)));
+try{const t=day();if(D.seen!==t){const ret=Object.keys(D.days).some(k=>k<t);D.seen=t;save();if(ret)gc('return');}}catch(e){}
+render();
+</script>
+<!--sl-share--><a href="https://wa.me/?text=Check%20how%20many%20lots%20your%20money%20can%20safely%20trade.%20Free%3A%20https%3A//safelot.in/en/daily-trade-plan.html" target="_blank" rel="noopener" style="display:block;text-align:center;border:2px solid #1f7a4d;color:#1f7a4d;border-radius:14px;padding:14px;margin:18px 0;font-weight:800;text-decoration:none">Send to a trader friend on WhatsApp</a><!--/sl-share-->
+<footer><p>Education only. SafeLot does not recommend any stock, option or trade. Numbers use NIFTY: lot size 65, a 30-point bad trade and about ₹65 charges per lot. Lot sizes change; check your broker app. Derivatives trading carries high risk.</p><p>SafeLot · Follow any strategy. We keep you alive.</p><!--sl-copy--><p style="font-size:.78rem">© 2026 SafeLot. All rights reserved. Free to use; copying for commercial use is not allowed (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">licence</a>).</p><!--/sl-copy--></footer>
+</div>
+</body>
+</html>
